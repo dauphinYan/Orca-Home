@@ -644,3 +644,5 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   .contact-meta p + p { margin-top: 6px; }
   .contact:after { opacity: .25; }
 }
+
+html[lang="en"] .section-title h2 { font-size: clamp(28px, 3vw, 43px); white-space: normal; }

@@ -1,0 +1,9 @@
+---
+interface Props {
+  title: string;
+  kicker: string;
+}
+
+const { title, kicker } = Astro.props;
+---
+<h2>{title}<span>′</span></h2><p>{kicker} <b aria-hidden="true">↗</b></p>

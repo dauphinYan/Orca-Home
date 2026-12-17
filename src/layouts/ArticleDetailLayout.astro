@@ -1,10 +1,11 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import 'katex/dist/katex.min.css';
-import '../styles/article-sidebar.css';
-import '../styles/article-frame.css';
-import '../styles/article-detail.css';
-import MediaViewer from '../components/MediaViewer.astro';
+import '@/styles/article-sidebar.css';
+import '@/styles/article-frame.css';
+import '@/styles/article-detail.css';
+import MediaViewer from '@/components/common/MediaViewer.astro';
+import { site } from '@/config/site';
 
 interface Props {
   pageTitle: string;
@@ -13,13 +14,15 @@ interface Props {
   eyebrow: string;
   decorLeft?: string;
   decorRight?: string;
-  footerNote: string;
-  footerCopyright: string;
 }
 
 const {
-  pageTitle, title, description, eyebrow,
-  decorLeft = '001', decorRight = 'PLAY', footerNote, footerCopyright,
+  pageTitle,
+  title,
+  description,
+  eyebrow,
+  decorLeft = '001',
+  decorRight = 'PLAY',
 } = Astro.props;
 ---
 <BaseLayout
@@ -43,13 +46,13 @@ const {
     </article>
   </main>
   <button class="back-to-top" type="button" aria-label="回到页面顶部" data-back-to-top hidden>TOP ↑</button>
-  <footer class="blog-footer"><span>{footerNote}</span><span>{footerCopyright}</span></footer>
+  <footer class="blog-footer"><span>{site.poweredBy}</span><span>{site.copyright}</span></footer>
   <MediaViewer />
   <script>
-    import { initArticleReader } from '../scripts/article-reader';
-    import { initArticleMermaid } from '../scripts/article-mermaid';
+    import { ArticleReader } from '@/scripts/article/article-reader';
+    import { MermaidDiagrams } from '@/scripts/article/mermaid-diagrams';
 
-    initArticleReader();
-    initArticleMermaid();
+    ArticleReader.mount();
+    MermaidDiagrams.mount();
   </script>
 </BaseLayout>

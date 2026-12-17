@@ -1,34 +1,38 @@
 ---
-import BlogDates from '../../../components/BlogDates.astro';
-import { getPublishedBlogPosts } from '../../../data/blog';
-import { blogTagLabel } from '../../../data/blog-tags';
-import { render, type CollectionEntry } from 'astro:content';
-import ArticleDetailLayout from '../../../layouts/ArticleDetailLayout.astro';
-import ArticleOutlineNav from '../../../components/ArticleOutlineNav.astro';
+import { render } from 'astro:content';
+import ArticleDetailLayout from '@/layouts/ArticleDetailLayout.astro';
+import ArticleOutlineNav from '@/components/article/ArticleOutlineNav.astro';
+import PostDates from '@/components/article/PostDates.astro';
+import PostTags from '@/components/article/PostTags.astro';
+import { routes } from '@/config/routes';
+import { getPublishedBlogPosts, type BlogPost } from '@/lib/blog/posts';
+import { primaryTagLabel } from '@/lib/blog/tags';
 
-interface Props { post: CollectionEntry<'blog'>; }
+interface Props {
+  post: BlogPost;
+}
 
 export async function getStaticPaths() {
   const posts = await getPublishedBlogPosts();
+
   return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
+
 const { Content } = await render(post);
 ---
 <ArticleDetailLayout
   pageTitle={`${post.data.title} - Orca丶的博客`}
   title={post.data.title}
   description={post.data.description}
-  eyebrow={blogTagLabel(post.data.tags[0] ?? 'DEVLOG')}
-  footerNote="本网站基于 Astro 构建"
-  footerCopyright="© 2026 Orca丶. 保留所有权利。"
+  eyebrow={primaryTagLabel(post)}
 >
   <ArticleOutlineNav slot="leftSidebar" />
-  <a slot="preamble" class="back-link" href="/article/">← 返回文章列表</a>
+  <a slot="preamble" class="back-link" href={routes.articles}>← 返回文章列表</a>
   <div slot="metadata">
-    <p class="post-dates"><BlogDates post={post} /></p>
-    {post.data.tags.length > 0 && <ul lang="zh-CN" data-i18n-ignore class="post-tags" aria-label="文章标签">{post.data.tags.map(tag => <li>{blogTagLabel(tag)}</li>)}</ul>}
+    <p class="post-dates"><PostDates post={post} /></p>
+    <PostTags tags={post.data.tags} />
   </div>
   <Content />
 </ArticleDetailLayout>

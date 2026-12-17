@@ -1,15 +1,9 @@
 // Homepage copy, including the project dialogs opened from its cards.
-import type { PageTranslationConfig } from '../pages';
+import type { PageTranslationConfig } from '../translations';
 
 export default {
   path: '/',
   messages: {
-    '首页': 'Home',
-    '作品': 'Works',
-    '文章': 'Articles',
-    '关于': 'About',
-    '联系': 'Contact',
-    '主导航': 'Main navigation',
     '你好，我是': "Hi, I'm",
     '当前阶段：求职中': 'Status: Open to work',
     '意向：游戏客户端开发': 'Target role: Game client developer',
@@ -38,8 +32,6 @@ export default {
     '查看洛克的迷宫详情': "View Lock's Labyrinth",
     '查看赛尔号记牌器详情': 'View Seer Battle Tracker details',
     '查看全部文章 ↗': 'All articles ↗',
-    '阅读全文 ↗': 'Read article ↗',
-    '源码解读': 'Source Reading',
     'ASC——状态归属、初始化与 Avatar 生命周期': 'ASC: State Ownership, Initialization, and the Avatar Lifecycle',
     'GameplayEffect—定义、应用参数、上下文与属性捕获': 'GameplayEffect: Definitions, Application Parameters, Context, and Attribute Capture',
     '游戏引擎多线程——线程分工、任务系统与同步': 'Game Engine Multithreading: Thread Roles, Task Systems, and Synchronization',
@@ -62,8 +54,6 @@ export default {
     '热爱游戏，': 'Love games.',
     '持续创造。': 'Keep creating.',
     '联系我': 'Get in Touch',
-    '本网站基于 Astro 构建': 'Built with Astro',
-    '© 2026 Orca丶. 保留所有权利。': '© 2026 Orca丶. All rights reserved.',
     'Orca丶的头像': 'Avatar of Orca丶',
     'Unreal Engine 图标': 'Unreal Engine icon',
     'C++ 图标': 'C++ icon',

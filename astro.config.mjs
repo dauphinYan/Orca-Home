@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { blogImageDelivery, remarkBlogImages } from './scripts/blog-images.mjs';
-import { imagePipeline } from './scripts/image-pipeline.mjs';
+import { blogImageDelivery, remarkBlogImages } from './scripts/blog-images/index.mjs';
+import { imagePipeline } from './scripts/images/image-pipeline.mjs';
 
 const site = process.env.SITE_URL ?? 'https://dolphindream.cn';
 

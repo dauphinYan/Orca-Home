@@ -1,0 +1,11 @@
+---
+import ProjectCard from '@/components/project/ProjectCard.astro';
+import { projects } from '@/data/projects';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="projects" class="content-row projects">
+  <div class="section-title"><SectionHeading title="作品展示" kicker="WORKS" /></div>
+  <div class="project-grid">
+    {projects.map(project => <ProjectCard project={project} />)}
+  </div>
+</section>

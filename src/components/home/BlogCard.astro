@@ -1,0 +1,21 @@
+---
+import PostDates from '@/components/article/PostDates.astro';
+import Icon from '@/components/common/Icon.astro';
+import { blogPostPath } from '@/config/routes';
+import type { BlogPost } from '@/lib/blog/posts';
+import { primaryTagLabel } from '@/lib/blog/tags';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+<a class="blog-card blog-card-published" href={blogPostPath(post.id)}>
+  <p class="blog-card-label">{primaryTagLabel(post)}</p>
+  <h3 lang="zh-CN" data-i18n-ignore>{post.data.title}</h3>
+  <p class="blog-card-description" lang="zh-CN" data-i18n-ignore>{post.data.description}</p>
+  <PostDates post={post} />
+  <span class="blog-card-read">阅读全文 ↗</span>
+  <span class="round-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+</a>

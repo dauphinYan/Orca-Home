@@ -1,0 +1,22 @@
+---
+import { routes } from '@/config/routes';
+import { blogPlaceholders } from '@/data/blog-placeholders';
+import { getPublishedBlogPosts } from '@/lib/blog/posts';
+import BlogCard from './BlogCard.astro';
+import BlogPlaceholderCard from './BlogPlaceholderCard.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const blogPosts = await getPublishedBlogPosts();
+
+const remainingBlogCards = Math.max(0, 4 - blogPosts.length);
+---
+<section id="articles" class="content-row blog">
+  <div class="section-title article-section-title">
+    <div class="article-section-heading"><SectionHeading title="文章" kicker="ARTICLES" /></div>
+    <a class="article-index-link" href={routes.articles}>查看全部文章 ↗</a>
+  </div>
+  <div class="blog-grid">
+    {blogPosts.slice(0, 4).map(post => <BlogCard post={post} />)}
+    {blogPlaceholders.slice(0, remainingBlogCards).map(post => <BlogPlaceholderCard placeholder={post} />)}
+  </div>
+</section>

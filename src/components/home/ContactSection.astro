@@ -1,0 +1,21 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { site } from '@/config/site';
+import { contactLinks } from '@/data/profile';
+import SectionHeading from './SectionHeading.astro';
+---
+<footer id="contact" class="content-row contact">
+  <div class="section-title"><SectionHeading title="联系我" kicker="CONTACT" /></div>
+  <div class="contact-links">
+    {contactLinks.map(link => (
+      <a href={link.href}>
+        {link.icon && <Icon name={link.icon} />}
+        <span>{link.label}{link.detail && <small>{link.detail}</small>}</span>
+      </a>
+    ))}
+  </div>
+  <div class="contact-meta">
+    <p>{site.poweredBy}</p>
+    <p>{site.copyright}</p>
+  </div>
+</footer>

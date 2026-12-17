@@ -1,0 +1,28 @@
+---
+import { navigationHref, navigationItems, type NavigationKey } from '@/config/navigation';
+
+interface Props {
+  active?: NavigationKey;
+}
+
+const { active } = Astro.props;
+
+const onHome = active === 'home';
+---
+<nav aria-label="主导航">
+  {navigationItems.map(item => {
+    const isActive = item.key === active;
+
+    return (
+      <a
+        href={navigationHref(item, onHome)}
+        class={isActive ? 'active' : undefined}
+        aria-current={isActive && !onHome ? 'page' : undefined}
+        data-nav-section={item.section}
+        data-i18n-en={item.englishLabel}
+      >
+        {item.label}
+      </a>
+    );
+  })}
+</nav>

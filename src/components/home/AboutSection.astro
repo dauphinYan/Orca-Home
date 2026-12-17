@@ -1,0 +1,15 @@
+---
+import { profile } from '@/data/profile';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="about" class="content-row about">
+  <div class="section-title"><SectionHeading title="关于我" kicker="ABOUT" /></div>
+  <div class="bio profile-bio">
+    <img class="avatar" src={profile.avatar} width="88" height="88" alt="Orca丶的头像" loading="lazy" />
+    <div>
+      <p class="bio-name">我叫 {profile.name}。</p>
+      <p>{profile.abstract}</p>
+    </div>
+  </div>
+  <p class="manifesto" data-motion-reveal>热爱游戏，<br /><span>持续创造。</span></p>
+</section>

@@ -1,0 +1,24 @@
+---
+import { blogPostPath } from '@/config/routes';
+import type { BlogPost } from '@/lib/blog/posts';
+import PostDates from './PostDates.astro';
+
+interface Props {
+  post: BlogPost;
+  topics: string;
+}
+
+const { post, topics } = Astro.props;
+---
+<li>
+  <a class="article-list-row" href={blogPostPath(post.id)}>
+    <div class="article-list-copy">
+      <h3 lang="zh-CN" data-i18n-ignore>{post.data.title}</h3>
+      {post.data.description.trim() && <p class="article-list-summary" lang="zh-CN" data-i18n-ignore>{post.data.description}</p>}
+    </div>
+    <div class="article-list-meta">
+      <span class="article-list-topics">{topics}</span>
+      <PostDates post={post} />
+    </div>
+  </a>
+</li>

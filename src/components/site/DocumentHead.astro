@@ -1,0 +1,24 @@
+---
+import { site, type ThemeColor } from '@/config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  themeColors?: readonly ThemeColor[];
+}
+
+const {
+  title,
+  description,
+  themeColors = site.themeColors,
+} = Astro.props;
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+{themeColors.map(({ color, media }) => (
+  <meta name="theme-color" content={color} media={media} />
+))}
+<link rel="icon" href={site.favicon} type="image/svg+xml" />
+<title>{title}</title>
+<slot />

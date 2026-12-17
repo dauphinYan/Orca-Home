@@ -1,0 +1,14 @@
+---
+import { tagLabel } from '@/lib/blog/tags';
+
+interface Props {
+  tags: readonly string[];
+}
+
+const { tags } = Astro.props;
+---
+{tags.length > 0 && (
+  <ul lang="zh-CN" data-i18n-ignore class="post-tags" aria-label="文章标签">
+    {tags.map(tag => <li>{tagLabel(tag)}</li>)}
+  </ul>
+)}

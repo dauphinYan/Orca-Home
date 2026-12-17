@@ -1,0 +1,15 @@
+---
+import type { BlogPlaceholder } from '@/data/types';
+
+interface Props {
+  placeholder: BlogPlaceholder;
+}
+
+const { placeholder } = Astro.props;
+---
+<article class="blog-card blog-card-placeholder">
+  <p class="blog-card-label">{placeholder.label}</p>
+  <h3 lang="zh-CN" data-i18n-ignore>{placeholder.title}</h3>
+  <p class="blog-card-description" lang="zh-CN" data-i18n-ignore>{placeholder.description}</p>
+  <span class="blog-card-status">即将发布</span>
+</article>

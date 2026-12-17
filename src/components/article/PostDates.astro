@@ -1,0 +1,16 @@
+---
+import { formatPostDate, getPostUpdatedAt, postHasUpdate } from '@/lib/blog/dates';
+import type { BlogPost } from '@/lib/blog/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+
+const updatedAt = getPostUpdatedAt(post);
+---
+<span class="blog-dates">
+  <span data-i18n-en="Published">发布于</span> <time datetime={post.data.publishedAt.toISOString()}>{formatPostDate(post.data.publishedAt)}</time>
+  {postHasUpdate(post) && <> · <span data-i18n-en="Updated">更新于</span> <time datetime={updatedAt.toISOString()}>{formatPostDate(updatedAt)}</time></>}
+</span>

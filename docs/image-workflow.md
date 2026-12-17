@@ -12,4 +12,6 @@
 
 博客正文中的相对图片沿用独立的处理流程，构建时输出为 WebP，并按现有策略控制在 100KiB 以内。
 
-需要手动执行时运行 `npm run images:webp`。开发服务未运行时，保存图片不会触发处理，下次开发启动或构建时自动处理。
+编码规则定义在 `scripts/images/image-rules.mjs`，流程由 `scripts/images/image-pipeline.mjs` 与 `scripts/images/convert-images.mjs` 驱动。
+
+需要手动执行时运行 `npm run images:webp`（即 `node scripts/images/convert-images.mjs`）。开发服务未运行时，保存图片不会触发处理，下次开发启动或构建时自动处理。

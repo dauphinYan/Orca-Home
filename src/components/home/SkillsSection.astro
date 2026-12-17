@@ -1,0 +1,30 @@
+---
+import { skills } from '@/data/skills';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="skills" class="content-row skills">
+  <div class="section-title"><SectionHeading title="技能" kicker="SKILLS" /></div>
+  <div class="skill-grid">
+    {skills.map(skill => (
+      <div class="skill-card">
+        <picture>
+          {skill.darkImage && <source media="(prefers-color-scheme: dark)" srcset={skill.darkImage} />}
+          <img
+            class:list={['skill-logo', { 'skill-logo-unreal': skill.invertInDarkMode }]}
+            src={skill.image}
+            width="60"
+            height="60"
+            alt={`${skill.name} 图标`}
+          />
+        </picture>
+        <h3>{skill.name}</h3>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  @media (prefers-color-scheme: dark) {
+    .skill-logo-unreal { filter: brightness(0) invert(1); }
+  }
+</style>

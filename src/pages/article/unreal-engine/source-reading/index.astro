@@ -1,12 +1,13 @@
 ---
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import BlogDates from '../../../../components/BlogDates.astro';
-import '../../../../styles/article-index.css';
-import '../../../../styles/source-reading.css';
-import { getPublishedBlogPosts } from '../../../../data/blog';
-import { blogDate as formatDate } from '../../../../data/blog-dates';
-import { blogTagLabel } from '../../../../data/blog-tags';
-import { buildSourceReadingSection, sourceReadingTopics } from '../../../../data/source-reading';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import '@/styles/article-index.css';
+import '@/styles/source-reading.css';
+import SourceReadingCard from '@/components/article/SourceReadingCard.astro';
+import { routes } from '@/config/routes';
+import { site } from '@/config/site';
+import { formatPostDate } from '@/lib/blog/dates';
+import { getPublishedBlogPosts } from '@/lib/blog/posts';
+import { buildSourceReadingSection } from '@/lib/blog/source-reading';
 
 const section = buildSourceReadingSection(await getPublishedBlogPosts());
 ---
@@ -16,7 +17,7 @@ const section = buildSourceReadingSection(await getPublishedBlogPosts());
   activeNav="articles"
 >
   <main class="article-index source-reading-page">
-    <a class="source-back-link" href="/article/">← 返回文章列表</a>
+    <a class="source-back-link" href={routes.articles}>← 返回文章列表</a>
     <section class="article-hero" aria-labelledby="source-title">
       <div data-motion-intro>
         <p class="article-kicker">UNREAL ENGINE / SOURCE READING</p>
@@ -25,7 +26,7 @@ const section = buildSourceReadingSection(await getPublishedBlogPosts());
       </div>
       <dl class="article-stats">
         <div><dt>已收录</dt><dd>{section.count}<small>篇</small></dd></div>
-        <div><dt>最近发布</dt><dd class="article-stat-date">{section.latestPublishedAt ? <time datetime={section.latestPublishedAt.toISOString()}>{formatDate(section.latestPublishedAt)}</time> : '持续整理中'}</dd></div>
+        <div><dt>最近发布</dt><dd class="article-stat-date">{section.latestPublishedAt ? <time datetime={section.latestPublishedAt.toISOString()}>{formatPostDate(section.latestPublishedAt)}</time> : '持续整理中'}</dd></div>
       </dl>
     </section>
     <section class="article-section latest-section" aria-labelledby="source-articles-title" data-source-reading>
@@ -37,12 +38,7 @@ const section = buildSourceReadingSection(await getPublishedBlogPosts());
       </div>
       <p class="source-results" data-source-results aria-live="polite">已收录 {section.count} 篇解读</p>
       <div class="latest-grid" id="source-cards">
-        {section.articles.map(post => <a class="latest-card source-card" href={`/article/blog/${post.id}/`} data-source-card data-topics={JSON.stringify(sourceReadingTopics(post))} data-search={[post.data.title, post.data.description, ...post.data.tags, ...post.data.tags.map(blogTagLabel)].join(' ')}>
-          <p class="article-card-label">{sourceReadingTopics(post).map(blogTagLabel).join(' / ') || '源码解读'}</p>
-          <h3 lang="zh-CN" data-i18n-ignore>{post.data.title}</h3>
-          {post.data.description.trim() && <p class="article-card-description" lang="zh-CN" data-i18n-ignore>{post.data.description}</p>}
-          <div class="article-card-meta"><BlogDates post={post} /><span>阅读解读 ↗</span></div>
-        </a>)}
+        {section.articles.map(post => <SourceReadingCard post={post} />)}
       </div>
       <div class="article-empty" data-source-empty hidden={section.count > 0}>
         <p>{section.count ? '没有找到符合条件的文章。' : '源码解读文章正在整理中。'}</p>
@@ -50,9 +46,10 @@ const section = buildSourceReadingSection(await getPublishedBlogPosts());
       </div>
     </section>
   </main>
-  <footer class="article-index-footer"><a href="/article/">← 返回文章列表</a><span>© 2026 Orca丶</span></footer>
+  <footer class="article-index-footer"><a href={routes.articles}>← 返回文章列表</a><span>{site.shortCopyright}</span></footer>
   <script>
-    import { initSourceReading } from '../../../../scripts/source-reading';
-    initSourceReading();
+    import { SourceReadingFilter } from '@/scripts/source-reading/source-reading-filter';
+
+    SourceReadingFilter.mount();
   </script>
 </BaseLayout>

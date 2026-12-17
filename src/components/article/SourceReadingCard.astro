@@ -1,0 +1,30 @@
+---
+import { blogPostPath } from '@/config/routes';
+import type { BlogPost } from '@/lib/blog/posts';
+import { getSourceReadingTopics, sourceReadingSearchText } from '@/lib/blog/source-reading';
+import { joinTagLabels } from '@/lib/blog/tags';
+import PostDates from './PostDates.astro';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+
+const topics = getSourceReadingTopics(post);
+---
+<a
+  class="latest-card source-card"
+  href={blogPostPath(post.id)}
+  data-source-card
+  data-topics={JSON.stringify(topics)}
+  data-search={sourceReadingSearchText(post)}
+>
+  <p class="article-card-label">{joinTagLabels(topics, '源码解读')}</p>
+  <h3 lang="zh-CN" data-i18n-ignore>{post.data.title}</h3>
+  {post.data.description.trim() && <p class="article-card-description" lang="zh-CN" data-i18n-ignore>{post.data.description}</p>}
+  <div class="article-card-meta">
+    <PostDates post={post} />
+    <span>阅读解读 ↗</span>
+  </div>
+</a>
