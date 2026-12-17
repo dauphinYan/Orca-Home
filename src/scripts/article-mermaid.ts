@@ -39,7 +39,7 @@ async function renderArticleDiagrams(blocks: HTMLElement[]) {
 
     const figure = document.createElement('figure');
     figure.className = 'mermaid-diagram';
-    const label = localize(`Mermaid 图表 ${index + 1}`, `Mermaid diagram ${index + 1}`, code);
+    const label = localize(`Mermaid 图表 ${index + 1}`, `Mermaid diagram ${index + 1}`);
 
     figure.setAttribute('aria-label', label);
 
@@ -48,7 +48,7 @@ async function renderArticleDiagrams(blocks: HTMLElement[]) {
 
     const message = document.createElement('p');
     message.className = 'mermaid-diagram-error';
-    message.textContent = localize('图表渲染失败，请检查 Mermaid 语法。', 'Diagram rendering failed. Please check the Mermaid syntax.', code);
+    message.textContent = localize('图表渲染失败，请检查 Mermaid 语法。', 'Diagram rendering failed. Please check the Mermaid syntax.');
     message.setAttribute('role', 'status');
     message.hidden = true;
 

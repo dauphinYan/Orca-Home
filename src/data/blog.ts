@@ -1,3 +1,10 @@
+import { getCollection } from 'astro:content';
+
+export async function getPublishedBlogPosts() {
+  return (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+}
+
 export const blogPlaceholders = [
   {
     title: '从一个想法开始做游戏',

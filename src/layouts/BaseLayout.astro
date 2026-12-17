@@ -1,0 +1,63 @@
+---
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'home' | 'articles';
+  headerClass?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  activeNav,
+  headerClass,
+  bodyClass = 'page-with-paint-splashes',
+} = Astro.props;
+
+const home = activeNav === 'home';
+
+const navLinks = [
+  { href: home ? '#home' : '/#home', label: '首页', active: home },
+  { href: home ? '#projects' : '/#projects', label: '作品', active: false },
+  { href: '/article/', label: '文章', active: activeNav === 'articles' },
+  { href: home ? '#about' : '/#about', label: '关于', active: false },
+  { href: home ? '#contact' : '/#contact', label: '联系', active: false },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f6f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171a16" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <header class={headerClass}>
+      <div class="nav-inner">
+        <nav aria-label="主导航">
+          {navLinks.map(link => (
+            <a
+              href={link.href}
+              class={link.active ? 'active' : undefined}
+              aria-current={link.active && !home ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <LanguageSwitch />
+      </div>
+      <slot name="headerExtra" />
+    </header>
+    <slot />
+  </body>
+</html>

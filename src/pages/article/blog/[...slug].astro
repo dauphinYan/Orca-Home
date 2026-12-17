@@ -1,14 +1,15 @@
 ---
 import BlogDates from '../../../components/BlogDates.astro';
+import { getPublishedBlogPosts } from '../../../data/blog';
 import { blogTagLabel } from '../../../data/blog-tags';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import ArticleDetailLayout from '../../../layouts/ArticleDetailLayout.astro';
 import ArticleOutlineNav from '../../../components/ArticleOutlineNav.astro';
 
 interface Props { post: CollectionEntry<'blog'>; }
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedBlogPosts();
   return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
 

@@ -24,7 +24,7 @@ export async function getPageTranslations(path: string) {
 
   const configured = pages.get(pathname);
 
-  if (pathname.startsWith('/article/')) return { ...articleMessages, ...configured };
+  if (pathname === '/article' || pathname.startsWith('/article/')) return { ...articleMessages, ...configured };
 
   return configured;
 }

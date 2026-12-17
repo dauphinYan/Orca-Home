@@ -3,7 +3,7 @@ import { localize } from '../i18n/client';
 /** Mark media as an accessible viewer trigger, including asynchronously rendered diagrams. */
 export function enableMediaPreview(element: HTMLElement, label: string) {
   element.dataset.mediaPreview = '';
-  element.setAttribute('aria-label', localize(`放大查看：${label}`, `Enlarge: ${label}`, element));
+  element.setAttribute('aria-label', localize(`放大查看：${label}`, `Enlarge: ${label}`));
   element.setAttribute('aria-haspopup', 'dialog');
 
   if (element instanceof HTMLButtonElement) return;
@@ -153,7 +153,7 @@ export function initMediaViewer() {
 
   document.querySelectorAll<HTMLElement>('.article-body img, .screenshot-button').forEach(element => {
     if (element.closest('.mermaid-diagram-canvas')) return;
-    enableMediaPreview(element, element.getAttribute('alt') || element.querySelector('img')?.alt || localize('图片', 'Image', element));
+    enableMediaPreview(element, element.getAttribute('alt') || element.querySelector('img')?.alt || localize('图片', 'Image'));
   });
 
   document.addEventListener('click', event => {

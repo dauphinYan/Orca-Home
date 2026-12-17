@@ -76,7 +76,9 @@ export function initPageLanguage() {
     explicitTexts.forEach(({ element, zh, en }) => { element.textContent = english ? en : zh; });
 
     dates.forEach(({ element, zh, date }) => {
-      element.textContent = english ? date.toLocaleDateString(language, { year: 'numeric', month: '2-digit', day: '2-digit' }) : zh;
+      element.textContent = english
+        ? date.toLocaleDateString(language, { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })
+        : zh;
     });
 
     button.lang = english ? 'zh-CN' : 'en';

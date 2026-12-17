@@ -1,173 +1,218 @@
 @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap');
 @import './motion.css';
-:root{color-scheme:light;--paper:#f7f6f0;--paper-grain:radial-gradient(#00000012 .55px,transparent .7px);--ink:#0b0b0b;--muted:#666;--line:#0003;--line-subtle:#18181812;--dot:#111;--media:#080808;--card-hover:#b5ff1620;--dialog-border:#111;--shadow:#0002;--pink:#ff006d;--lime:#b5ff16;--code-bg:#efeee8;--code-ink:#1f2328;--code-line:#1f232822;font-family:'Noto Sans SC',Arial,sans-serif;color:var(--ink);background-color:var(--paper);background-image:var(--paper-grain);background-size:4px 4px;font-synthesis:none}
-:root { --article-card-title-size: clamp(18px, 1.7vw, 24px); }
-*{box-sizing:border-box}
-html{scroll-padding-top:72px}
-body{min-height:100dvh;margin:0;display:flex;flex-direction:column;background:transparent;}
+
+:root {
+  color-scheme: light;
+  --paper: #f7f6f0;
+  --paper-grain: radial-gradient(#00000012 .55px, transparent .7px);
+  --ink: #0b0b0b;
+  --muted: #666;
+  --line: #0003;
+  --line-subtle: #18181812;
+  --dot: #111;
+  --media: #080808;
+  --card-hover: #b5ff1620;
+  --dialog-border: #111;
+  --shadow: #0002;
+  --pink: #ff006d;
+  --lime: #b5ff16;
+  --code-bg: #efeee8;
+  --code-ink: #1f2328;
+  --code-line: #1f232822;
+  --article-card-title-size: clamp(18px, 1.7vw, 24px);
+  font-family: 'Noto Sans SC', Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  background-size: 4px 4px;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
 /* Decorative paint is opt-in so focused reading and project pages stay clean. */
-.page-with-paint-splashes{
-background-image:
-radial-gradient(ellipse 17rem 4.7rem at 1% 16%,#ff006d1c 0 22%,#ff006d10 23% 40%,transparent 41%),
-radial-gradient(ellipse 7rem 2.7rem at 6% 18%,#ff006d18 0 14%,transparent 15%),
-radial-gradient(ellipse 3.4rem 1.1rem at 12% 21%,#ff006d1a 0 24%,transparent 25%),
-radial-gradient(circle 1.1rem at 18% 15%,#ff006d22 0 36%,transparent 38%),
-radial-gradient(circle .45rem at 21% 18%,#ff006d26 0 42%,transparent 44%),
-radial-gradient(ellipse 8rem 1.15rem at 2% 42%,#ff006d16 0 20%,transparent 22%),
-radial-gradient(ellipse 3.2rem .8rem at 9% 45%,#ff006d1d 0 24%,transparent 26%),
-radial-gradient(circle .62rem at 15% 41%,#ff006d24 0 38%,transparent 41%),
-radial-gradient(circle .28rem at 17% 44%,#ff006d2b 0 42%,transparent 45%),
-radial-gradient(ellipse 10rem 2.4rem at 4% 86%,#b5ff1617 0 18%,transparent 36%),
-radial-gradient(ellipse 3.6rem .9rem at 14% 82%,#b5ff161e 0 20%,transparent 23%),
-radial-gradient(circle .78rem at 20% 85%,#b5ff1628 0 38%,transparent 41%),
-radial-gradient(circle .31rem at 23% 82%,#b5ff162b 0 42%,transparent 45%),
-radial-gradient(ellipse 7.5rem 1.5rem at 93% 13%,#b5ff1618 0 20%,transparent 34%),
-radial-gradient(ellipse 2.7rem .7rem at 84% 17%,#b5ff1622 0 25%,transparent 28%),
-radial-gradient(circle .72rem at 80% 14%,#b5ff1629 0 38%,transparent 41%),
-radial-gradient(circle .27rem at 77% 16%,#b5ff162c 0 42%,transparent 45%),
-radial-gradient(ellipse 15rem 5rem at 97% 65%,#b5ff1620 0 20%,#b5ff160d 21% 42%,transparent 43%),
-radial-gradient(ellipse 5.5rem 1.7rem at 89% 61%,#b5ff161c 0 20%,transparent 22%),
-radial-gradient(circle .9rem at 83% 66%,#b5ff1628 0 38%,transparent 40%),
-radial-gradient(circle .35rem at 80% 69%,#b5ff1628 0 42%,transparent 44%),
-radial-gradient(ellipse 9rem 1.5rem at 98% 89%,#ff006d16 0 20%,transparent 34%),
-radial-gradient(ellipse 3rem .75rem at 88% 85%,#ff006d20 0 22%,transparent 25%),
-radial-gradient(circle .68rem at 83% 89%,#ff006d29 0 38%,transparent 41%),
-radial-gradient(circle .26rem at 80% 86%,#ff006d2b 0 42%,transparent 45%);
-/* Keep decoration in the document paint layer: fixed multi-gradient backgrounds
-   force expensive repaints while scrolling, especially on mobile browsers. */
-background-attachment:scroll;
-background-repeat:no-repeat;
+.page-with-paint-splashes {
+  background-image:
+    radial-gradient(ellipse 17rem 4.7rem at 1% 16%, #ff006d1c 0 22%, #ff006d10 23% 40%, transparent 41%),
+    radial-gradient(ellipse 7rem 2.7rem at 6% 18%, #ff006d18 0 14%, transparent 15%),
+    radial-gradient(ellipse 3.4rem 1.1rem at 12% 21%, #ff006d1a 0 24%, transparent 25%),
+    radial-gradient(circle 1.1rem at 18% 15%, #ff006d22 0 36%, transparent 38%),
+    radial-gradient(circle .45rem at 21% 18%, #ff006d26 0 42%, transparent 44%),
+    radial-gradient(ellipse 8rem 1.15rem at 2% 42%, #ff006d16 0 20%, transparent 22%),
+    radial-gradient(ellipse 3.2rem .8rem at 9% 45%, #ff006d1d 0 24%, transparent 26%),
+    radial-gradient(circle .62rem at 15% 41%, #ff006d24 0 38%, transparent 41%),
+    radial-gradient(circle .28rem at 17% 44%, #ff006d2b 0 42%, transparent 45%),
+    radial-gradient(ellipse 10rem 2.4rem at 4% 86%, #b5ff1617 0 18%, transparent 36%),
+    radial-gradient(ellipse 3.6rem .9rem at 14% 82%, #b5ff161e 0 20%, transparent 23%),
+    radial-gradient(circle .78rem at 20% 85%, #b5ff1628 0 38%, transparent 41%),
+    radial-gradient(circle .31rem at 23% 82%, #b5ff162b 0 42%, transparent 45%),
+    radial-gradient(ellipse 7.5rem 1.5rem at 93% 13%, #b5ff1618 0 20%, transparent 34%),
+    radial-gradient(ellipse 2.7rem .7rem at 84% 17%, #b5ff1622 0 25%, transparent 28%),
+    radial-gradient(circle .72rem at 80% 14%, #b5ff1629 0 38%, transparent 41%),
+    radial-gradient(circle .27rem at 77% 16%, #b5ff162c 0 42%, transparent 45%),
+    radial-gradient(ellipse 15rem 5rem at 97% 65%, #b5ff1620 0 20%, #b5ff160d 21% 42%, transparent 43%),
+    radial-gradient(ellipse 5.5rem 1.7rem at 89% 61%, #b5ff161c 0 20%, transparent 22%),
+    radial-gradient(circle .9rem at 83% 66%, #b5ff1628 0 38%, transparent 40%),
+    radial-gradient(circle .35rem at 80% 69%, #b5ff1628 0 42%, transparent 44%),
+    radial-gradient(ellipse 9rem 1.5rem at 98% 89%, #ff006d16 0 20%, transparent 34%),
+    radial-gradient(ellipse 3rem .75rem at 88% 85%, #ff006d20 0 22%, transparent 25%),
+    radial-gradient(circle .68rem at 83% 89%, #ff006d29 0 38%, transparent 41%),
+    radial-gradient(circle .26rem at 80% 86%, #ff006d2b 0 42%, transparent 45%);
+  /* Keep decoration in the document paint layer: fixed multi-gradient backgrounds
+     force expensive repaints while scrolling, especially on mobile browsers. */
+  background-attachment: scroll;
+  background-repeat: no-repeat;
 }
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-a,button{-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:5px}
-header{height:64px;border-bottom:1px solid var(--line-subtle);position:sticky;top:0;z-index:2;background-color:var(--paper);background-image:var(--paper-grain)}
-header:before{content:'';position:absolute;inset:0 auto 0 0;width:145px;background:radial-gradient(var(--pink) 1.1px,transparent 1.8px) 0 0/7px 7px;mask-image:linear-gradient(110deg,#000,transparent 85%);pointer-events:none}
-.nav-inner{max-width:1450px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100%;padding:0 35px;position:relative}
-.logo{font-family:Impact,'Arial Black',sans-serif;font-size:39px;font-weight:900;font-style:italic;letter-spacing:-2px;transform:rotate(-5deg);position:relative;line-height:1}
-.crown{font-size:31px;color:var(--lime);-webkit-text-stroke:1px var(--media)}
-.logo-line{position:absolute;z-index:-1;height:10px;left:30px;right:-10px;bottom:0;background:var(--lime);transform:rotate(-7deg);clip-path:polygon(0 45%,100% 0,88% 45%,100% 70%,0 100%)}
-.nav-inner > nav{grid-column:2;display:flex;gap:clamp(12px,5vw,57px);height:100%;align-items:center;white-space:nowrap}
-.nav-inner > nav:lang(en){gap:clamp(4px,calc(5vw - 14px),24px)}
-nav a{font-size:20px;font-weight:900;position:relative;padding:10px 3px}
-nav a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:4px;background:var(--pink);transform:scaleX(0);transform-origin:left}
-@media(prefers-reduced-motion:no-preference){nav a:after{transition:transform var(--motion-fast) var(--motion-ease)}}
-nav a:is(.active,:hover,:focus-visible){color:var(--pink)}
-nav a:is(.active,:hover,:focus-visible):after{transform:scaleX(1)}
-.hero{height:395px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-art{position:absolute;right:0;top:0;width:61%;height:100%;background-image:url('../assets/home/hero-art.avif');background-size:cover;background-position:center;mask-image:linear-gradient(97deg,transparent 55px,#0001 calc(55px + 3%),#000e calc(55px + 16%),#000 calc(55px + 21%))}
-.hero-copy{position:relative;z-index:1;width:49%;padding:22px 0 0 6.3%;transform:rotate(-5deg)}
-h1{margin:0;line-height:1}
-.hello{display:block;font-size:clamp(30px,3.8vw,61px);font-weight:900;letter-spacing:3px;font-style:italic}
-.name{display:block;font-family:'Permanent Marker',Impact,'Arial Black',sans-serif;font-weight:1000;font-style:italic;font-size:clamp(90px,11.7vw,184px);letter-spacing:-5px;color:var(--pink);line-height:1.04;text-shadow:3px 1px var(--pink),-3px 3px var(--pink);transform:skew(-7deg);mask-image:repeating-linear-gradient(174deg,#000 0px,#000 9px,#000e 10px,#000 11px)}
-.hero-status{color:white;background:var(--media);font-size:clamp(15px,1.65vw,25px);font-style:italic;font-weight:700;margin:0 0 0 40px;width:fit-content;padding:8px 25px;clip-path:polygon(2% 8%,99% 0,97% 25%,100% 30%,98% 88%,0 100%,2% 78%,0 67%)}
-.hero-intent{font-size:clamp(18px,2.05vw,31px);font-style:italic;margin:13px 0 0 120px;position:relative;width:fit-content}
-.hero-intent::after{content:'';position:absolute;bottom:-10px;left:15%;width:90%;height:8px;background:var(--lime);clip-path:polygon(0 75%,100% 0,70% 70%,90% 80%,0 100%)}
-.hero-spark{position:absolute;left:3%;top:39%;font-size:48px;color:var(--lime)}
-.content-row{display:flex;align-items:center;gap:28px;padding:16px 4%;border-bottom:1px solid var(--line);position:relative}
-.section-title{flex:0 0 215px;min-width:0;position:relative;transform:rotate(-7deg);padding-left:2px}
-.section-title h2{font-size:clamp(32px,3.2vw,51px);font-weight:900;font-style:italic;margin:0;line-height:1.15;white-space:nowrap;letter-spacing:-2px}
-.section-title h2 span{display:inline-block;color:var(--pink);font-size:54px;margin-left:7px;transform:rotate(20deg)}
-.section-title p{display:inline-flex;align-items:baseline;gap:.4em;font-family:'Arial Black',Arial,sans-serif;font-style:italic;color:var(--muted);font-size:25px;font-weight:900;margin:4px 0 0 8px;line-height:1}
-.section-title b{color:var(--lime);font-size:1.5em;line-height:1;transform:rotate(8deg)}
-.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
-.skill-card{border:1px solid var(--line);border-radius:5px;height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;overflow:hidden}
-.skill-card:after{content:'';position:absolute;inset:auto auto 0 0;width:65px;height:45px;background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/5px 5px;mask-image:linear-gradient(45deg,#000,transparent 65%)}
-.skill-card:nth-child(odd):before{content:'';position:absolute;top:0;right:0;width:60px;height:40px;background:radial-gradient(var(--dot) 1px,transparent 1.8px) 0 0/5px 5px;mask-image:linear-gradient(225deg,#000,transparent 65%)}
-.skill-card svg{width:56px;height:56px}
-.skill-card h3{margin:0;font-size:20px;font-weight:700}
-.skill-logo{display:block;width:60px;height:60px;object-fit:contain}
-.projects{padding-top:10px;padding-bottom:12px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
-.round-arrow{display:flex;align-items:center;justify-content:center;width:35px;height:35px;background:var(--paper);color:var(--ink);border-radius:50%}
-.round-arrow svg{width:24px;height:24px}
-.about{min-height:130px}
-.bio{font-size:19px;line-height:1.55;flex:1}
-.bio p{margin:0}
-.manifesto{font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;font-size:33px;font-style:italic;transform:rotate(-13deg);line-height:1.35;margin:0 6% 0 20px;white-space:nowrap;position:relative}
-.manifesto:after{content:'';height:7px;background:var(--lime);position:absolute;bottom:-8px;left:5%;width:110%;transform:rotate(-5deg)}
-.contact{display:grid;grid-template-columns:215px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:28px;row-gap:16px;flex:0 0 auto;min-height:180px;padding-top:18px;padding-bottom:18px;border:0;overflow:hidden}
-.contact:after{content:'';position:absolute;z-index:-1;right:-30px;bottom:-100px;width:280px;height:200px;transform:rotate(-20deg);background:repeating-linear-gradient(160deg,var(--media) 0 25px,var(--pink) 26px 50px,var(--media) 51px 80px,var(--lime) 81px 92px);opacity:.9}
-.contact-links{display:flex;align-items:center;gap:clamp(40px,6vw,110px);padding-right:100px}
-.contact-links a{display:flex;gap:24px;align-items:center;font-size:17px;font-weight:500}
-.contact-links a:hover{color:var(--pink)}
-.contact-links svg{height:44px;width:44px}
-.contact-links small{display:block;font-size:16px}
-.contact-meta{grid-column:1/-1;position:relative;display:flex;justify-content:space-between;gap:24px;padding-top:12px;color:var(--muted);font-size:13px;line-height:1.4;letter-spacing:.2px}
-.contact-meta:before{content:'';position:absolute;top:0;left:50%;width:100vw;height:1px;background:var(--line);transform:translateX(-50%)}
-dialog{width:min(520px,90vw);padding:44px;border:2px solid var(--dialog-border);background:var(--paper);box-shadow:12px 12px 0 var(--pink)}
-dialog::backdrop{background:#000b}
-.close-dialog{position:absolute;right:15px;top:5px;border:0;background:none;font-size:35px;cursor:pointer}
-.dialog-label{font-size:12px;letter-spacing:3px;background:var(--lime);padding:5px 8px}
-dialog h2{font-size:40px;margin:25px 0 10px}
-#dialog-tag{color:var(--pink);font-weight:700}
-#dialog-tech,.project-note{font-size:13px;color:var(--muted)}
-.project-note{border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
-::selection{background:#dcd6cb;color:#302a22}
-@media(prefers-color-scheme:dark){::selection{background:#49443d;color:#f5efe6}}
-@media(min-width:1700px){.hero{height:440px}
-.content-row{padding-left:max(4%,calc((100vw - 1560px)/2));padding-right:max(4%,calc((100vw - 1560px)/2))}
-}
-@media(max-width:1100px){.hero{height:330px}
-.hero-copy{padding-top:40px}
-.hero-status{margin-left:0}
-.hero-intent{margin-left:40px}
-.section-title{flex-basis:165px}
-.section-title h2{font-size:35px}
-.section-title p{font-size:20px}
-.content-row{gap:20px;padding-left:3%;padding-right:3%}
-.skill-card{height:110px}
-.skill-card h3{font-size:15px}
-.bio{font-size:15px}
-.manifesto{font-size:26px;margin-right:2%}
-.contact-links{gap:35px;padding-right:0}
-.contact{grid-template-columns:165px minmax(0,1fr);column-gap:20px}
-.contact-links a{gap:13px;font-size:15px}
-}
-@media(max-width:720px){header{height:68px}
- .page-with-paint-splashes{background-image:radial-gradient(ellipse 11rem 3.8rem at -8% 14%,#ff006d18 0 27%,transparent 48%),radial-gradient(circle .8rem at 18% 17%,#ff006d24 0 36%,transparent 39%),radial-gradient(ellipse 6rem 1.3rem at -5% 49%,#ff006d18 0 25%,transparent 43%),radial-gradient(circle .46rem at 13% 53%,#ff006d29 0 38%,transparent 41%),radial-gradient(ellipse 7rem 2.8rem at 104% 31%,#b5ff161a 0 26%,transparent 46%),radial-gradient(circle .56rem at 82% 29%,#b5ff1628 0 38%,transparent 41%),radial-gradient(ellipse 10rem 3.8rem at 110% 69%,#b5ff161d 0 25%,transparent 46%),radial-gradient(circle .75rem at 79% 72%,#b5ff1626 0 38%,transparent 41%),radial-gradient(ellipse 7rem 1.5rem at 108% 91%,#ff006d18 0 25%,transparent 43%),radial-gradient(circle .48rem at 81% 88%,#ff006d29 0 38%,transparent 41%)}
- .contact{display:block;flex:0 0 auto;min-height:0;padding-bottom:25px}
-.nav-inner{padding-inline:clamp(4px,calc(10vw - 28px),20px)}
-.logo{font-size:29px}
-.crown{font-size:23px}
-.nav-inner > nav{gap:clamp(0px,calc(10vw - 35px),6px)}
-.nav-inner > nav a{font-size:15px;padding-inline:0;text-align:center;min-width:max(44px,28px + 5vw)}
-.nav-inner > nav:lang(en) a{min-width:0;font-size:clamp(11.5px,3.2vw,15px)}
-.hero{height:495px}
-.hero-copy{width:100%;padding:32px 24px 0}
-.hello{font-size:37px}
-.name{font-size:110px;line-height:1.1}
-.hero-status{font-size:17px;margin-left:10px;padding:9px 16px}
-.hero-intent{font-size:clamp(16px,4.5vw,22px);margin-left:24px}
-.hero-art{top:auto;bottom:0;height:200px;width:100%;mask-image:linear-gradient(180deg,transparent,#000 27%)}
-.hero-spark{display:none}
-.content-row{display:block;padding:25px 20px}
-.section-title{margin-bottom:20px;transform:rotate(-5deg);width:max-content}
-.section-title h2{font-size:35px}
-.section-title h2 span{font-size:40px}
-.section-title p{font-size:17px}
-.skill-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-.skill-card{height:105px}
-.skill-card svg{width:44px;height:44px}
-.skill-logo{width:47px;height:47px}
-.skill-card h3{font-size:13px}
- .project-grid{grid-template-columns:1fr;gap:15px}
- .blog-grid{grid-template-columns:1fr;gap:12px}
- .blog-card{min-height:150px;padding:17px 54px 16px 17px}
- .blog-card h3{font-size:var(--article-card-title-size)}
- .about .bio{font-size:15px;line-height:1.9}
-.manifesto{font-size:28px;width:max-content;margin:30px 20px 15px auto}
-.contact-links{flex-wrap:wrap;gap:25px 35px}
-.contact-links a{font-size:14px}
-.contact-links svg{width:34px;height:34px}
-.contact-links small{font-size:13px}
-.contact-meta{display:block;margin-top:24px;font-size:12px}
-.contact-meta p{margin:0}
-.contact-meta p + p{margin-top:6px}
-.contact:after{opacity:.25}
- html{scroll-padding-top:76px}
-}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171a16;--paper-grain:radial-gradient(#ffffff0c .55px,transparent .7px);--ink:#f2f4eb;--muted:#c2c7b9;--line:#ffffff30;--line-subtle:#ffffff24;--dot:#e2e7d8;--media:#0b0d0a;--card-hover:#b5ff1626;--dialog-border:#e2e7d8;--shadow:#0009;--code-bg:#10120f;--code-ink:#e6edf3;--code-line:#e6edf322}}
 
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 5px; }
 
+header {
+  height: 64px;
+  border-bottom: 1px solid var(--line-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+}
+
+header:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 145px;
+  background: radial-gradient(var(--pink) 1.1px, transparent 1.8px) 0 0 / 7px 7px;
+  mask-image: linear-gradient(110deg, #000, transparent 85%);
+  pointer-events: none;
+}
+
+.nav-inner {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+  padding: 0 35px;
+  position: relative;
+}
+
+.nav-inner > nav {
+  grid-column: 2;
+  display: flex;
+  gap: clamp(12px, 5vw, 57px);
+  height: 100%;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.nav-inner > nav:lang(en) { gap: clamp(4px, calc(5vw - 14px), 24px); }
+
+.nav-inner > nav a {
+  font-size: 20px;
+  font-weight: 900;
+  position: relative;
+  padding: 10px 3px;
+}
+
+.nav-inner > nav a:after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-inner > nav a:after { transition: transform var(--motion-fast) var(--motion-ease); }
+}
+
+.nav-inner > nav a:is(.active, :hover, :focus-visible) { color: var(--pink); }
+.nav-inner > nav a:is(.active, :hover, :focus-visible):after { transform: scaleX(1); }
+
+.round-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 50%;
+}
+
+.round-arrow svg { width: 24px; height: 24px; }
+
+::selection { background: #dcd6cb; color: #302a22; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #171a16;
+    --paper-grain: radial-gradient(#ffffff0c .55px, transparent .7px);
+    --ink: #f2f4eb;
+    --muted: #c2c7b9;
+    --line: #ffffff30;
+    --line-subtle: #ffffff24;
+    --dot: #e2e7d8;
+    --media: #0b0d0a;
+    --card-hover: #b5ff1626;
+    --dialog-border: #e2e7d8;
+    --shadow: #0009;
+    --code-bg: #10120f;
+    --code-ink: #e6edf3;
+    --code-line: #e6edf322;
+  }
+
+  ::selection { background: #49443d; color: #f5efe6; }
+}
+
+@media (max-width: 720px) {
+  html { scroll-padding-top: 76px; }
+  header { height: 68px; }
+
+  .page-with-paint-splashes {
+    background-image:
+      radial-gradient(ellipse 11rem 3.8rem at -8% 14%, #ff006d18 0 27%, transparent 48%),
+      radial-gradient(circle .8rem at 18% 17%, #ff006d24 0 36%, transparent 39%),
+      radial-gradient(ellipse 6rem 1.3rem at -5% 49%, #ff006d18 0 25%, transparent 43%),
+      radial-gradient(circle .46rem at 13% 53%, #ff006d29 0 38%, transparent 41%),
+      radial-gradient(ellipse 7rem 2.8rem at 104% 31%, #b5ff161a 0 26%, transparent 46%),
+      radial-gradient(circle .56rem at 82% 29%, #b5ff1628 0 38%, transparent 41%),
+      radial-gradient(ellipse 10rem 3.8rem at 110% 69%, #b5ff161d 0 25%, transparent 46%),
+      radial-gradient(circle .75rem at 79% 72%, #b5ff1626 0 38%, transparent 41%),
+      radial-gradient(ellipse 7rem 1.5rem at 108% 91%, #ff006d18 0 25%, transparent 43%),
+      radial-gradient(circle .48rem at 81% 88%, #ff006d29 0 38%, transparent 41%);
+  }
+
+  .nav-inner { padding-inline: clamp(4px, calc(10vw - 28px), 20px); }
+  .nav-inner > nav { gap: clamp(0px, calc(10vw - 35px), 6px); }
+
+  .nav-inner > nav a {
+    font-size: 15px;
+    padding-inline: 0;
+    text-align: center;
+    min-width: max(44px, 28px + 5vw);
+  }
+
+  .nav-inner > nav:lang(en) a {
+    min-width: 0;
+    font-size: clamp(11.5px, 3.2vw, 15px);
+  }
+}

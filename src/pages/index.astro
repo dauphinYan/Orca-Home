@@ -1,15 +1,13 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogDates from '../components/BlogDates.astro';
 import { blogTagLabel } from '../data/blog-tags';
-import '../styles/global.css';
 import '../styles/portfolio.css';
 import MotionReveal from '../components/MotionReveal.astro';
 import Icon from '../components/Icon.astro';
-import LanguageSwitch from '../components/LanguageSwitch.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { profile, projects } from '../data/portfolio';
-import { blogPlaceholders } from '../data/blog';
-import { getCollection } from 'astro:content';
+import { blogPlaceholders, getPublishedBlogPosts } from '../data/blog';
 import unrealIcon from '../assets/icons/unreal.webp?url';
 // Legacy source images lack metadata that Astro can decode, so retain bundled URLs.
 import cppIcon from '../assets/icons/cpp.webp?url';
@@ -17,22 +15,25 @@ import codexIcon from '../assets/icons/codex.svg?url';
 import opencodeIcon from '../assets/icons/opencode.svg?url';
 import opencodeDarkIcon from '../assets/icons/opencode-dark.svg?url';
 import heroArt from '../assets/home/hero-art.avif?url';
+
 const skills = [
   { name: 'Unreal Engine', image: unrealIcon, darkImage: null },
   { name: 'C++', image: cppIcon, darkImage: null },
   { name: 'Codex', image: codexIcon, darkImage: null },
   { name: 'Open Code', image: opencodeIcon, darkImage: opencodeDarkIcon },
 ];
-const blogPosts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
-const remainingBlogCards = Math.max(0, 4 - blogPosts.length);
 
+const blogPosts = await getPublishedBlogPosts();
+
+const remainingBlogCards = Math.max(0, 4 - blogPosts.length);
 ---
-<!doctype html>
-<html lang="zh-CN">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="Orca丶 的独立游戏开发作品集。Unreal Engine、C++、游戏设计，把想法变成可玩的世界。" /><meta name="theme-color" content="#f7f6f0" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#171a16" media="(prefers-color-scheme: dark)" /><link rel="preload" href={heroArt} as="image" type="image/avif" /><title>欢迎你，我是Orca丶  ！</title><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /></head>
- <body class="page-with-paint-splashes">
-   <header class="home-header"><div class="nav-inner"><nav aria-label="主导航"><a href="#home" class="active">首页</a><a href="#projects">作品</a><a href="/article/">文章</a><a href="#about">关于</a><a href="#contact">联系</a></nav><LanguageSwitch /></div></header>
+<BaseLayout
+  title="欢迎你，我是Orca丶  ！"
+  description="Orca丶 的独立游戏开发作品集。Unreal Engine、C++、游戏设计，把想法变成可玩的世界。"
+  activeNav="home"
+  headerClass="home-header"
+>
+  <link slot="head" rel="preload" href={heroArt} as="image" type="image/avif" />
   <main>
    <section id="home" class="hero">
     <div class="hero-art" aria-hidden="true"></div>
@@ -51,13 +52,12 @@ const remainingBlogCards = Math.max(0, 4 - blogPosts.length);
    <footer id="contact" class="content-row contact"><div class="section-title"><h2>联系我<span>′</span></h2><p>CONTACT <b aria-hidden="true">↗</b></p></div><div class="contact-links"><a href={`mailto:${profile.email}`}><Icon name="mail" /><span>{profile.emailLabel}</span></a><a href={`mailto:${profile.gmail}`}><span>Gmail</span></a><a href={profile.bilibili}><Icon name="tv" /><span>Bilibili<small>{profile.name}</small></span></a><a href={profile.github}><Icon name="github" /><span>GitHub<small>dauphinYan</small></span></a></div><div class="contact-meta"><p>本网站基于 Astro 构建</p><p>© 2026 Orca丶. 保留所有权利。</p></div></footer>
   <MotionReveal />
   <script>
-   const links = document.querySelectorAll('nav a');
+   const links = document.querySelectorAll('.nav-inner > nav a');
    const sectionHref = (id: string) => id === 'articles' ? '/article/' : `#${id}`;
    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if(entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === sectionHref(entry.target.id))); }); }, { threshold: 0, rootMargin: '-10% 0px -65% 0px' });
     ['home','projects','articles','about','contact'].forEach(id => observer.observe(document.getElementById(id)!));
   </script>
- </body>
-</html>
+</BaseLayout>
 <style>
   @media (prefers-color-scheme: dark) {
     .skill-logo-unreal { filter: brightness(0) invert(1); }

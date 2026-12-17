@@ -1,7 +1,5 @@
 ---
-import LanguageSwitch from '../components/LanguageSwitch.astro';
-
-import '../styles/global.css';
+import BaseLayout from './BaseLayout.astro';
 import 'katex/dist/katex.min.css';
 import '../styles/article-sidebar.css';
 import '../styles/article-frame.css';
@@ -24,41 +22,34 @@ const {
   decorLeft = '001', decorRight = 'PLAY', footerNote, footerCopyright,
 } = Astro.props;
 ---
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f6f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171a16" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <title>{pageTitle}</title>
-  </head>
-  <body class="page-with-paint-splashes article-detail-page">
-    <header><div class="nav-inner"><nav aria-label="主导航"><a href="/#home">首页</a><a href="/#projects">作品</a><a href="/article/" class="active" aria-current="page">文章</a><a href="/#about">关于</a><a href="/#contact">联系</a></nav><LanguageSwitch /></div><div class="reading-progress" aria-hidden="true" data-reading-progress></div></header>
-    <slot name="leftSidebar" />
-    <div class="article-decor article-decor-left" aria-hidden="true"><span>+</span><i></i><b>{decorLeft}</b></div>
-    <div class="article-decor article-decor-right" aria-hidden="true"><span>{decorRight}</span><i></i><b>///</b></div>
-    <main class="blog-page">
-      <slot name="preamble" />
-      <article class="blog-post">
-        <p class="post-eyebrow">{eyebrow}</p>
-        <h1 lang="zh-CN" data-i18n-ignore>{title}</h1>
-        <p class="post-description" lang="zh-CN" data-i18n-ignore>{description}</p>
-        <slot name="metadata" />
-        <div class="article-body" lang="zh-CN" data-i18n-ignore><slot /></div>
-      </article>
-    </main>
-    <button class="back-to-top" type="button" aria-label="回到页面顶部" data-back-to-top hidden>TOP ↑</button>
-    <footer class="blog-footer"><span>{footerNote}</span><span>{footerCopyright}</span></footer>
-    <MediaViewer />
-    <script>
-      import { initArticleReader } from '../scripts/article-reader';
-      import { initArticleMermaid } from '../scripts/article-mermaid';
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  activeNav="articles"
+  bodyClass="page-with-paint-splashes article-detail-page"
+>
+  <div slot="headerExtra" class="reading-progress" aria-hidden="true" data-reading-progress></div>
+  <slot name="leftSidebar" />
+  <div class="article-decor article-decor-left" aria-hidden="true"><span>+</span><i></i><b>{decorLeft}</b></div>
+  <div class="article-decor article-decor-right" aria-hidden="true"><span>{decorRight}</span><i></i><b>///</b></div>
+  <main class="blog-page">
+    <slot name="preamble" />
+    <article class="blog-post">
+      <p class="post-eyebrow">{eyebrow}</p>
+      <h1 lang="zh-CN" data-i18n-ignore>{title}</h1>
+      <p class="post-description" lang="zh-CN" data-i18n-ignore>{description}</p>
+      <slot name="metadata" />
+      <div class="article-body" lang="zh-CN" data-i18n-ignore><slot /></div>
+    </article>
+  </main>
+  <button class="back-to-top" type="button" aria-label="回到页面顶部" data-back-to-top hidden>TOP ↑</button>
+  <footer class="blog-footer"><span>{footerNote}</span><span>{footerCopyright}</span></footer>
+  <MediaViewer />
+  <script>
+    import { initArticleReader } from '../scripts/article-reader';
+    import { initArticleMermaid } from '../scripts/article-mermaid';
 
-      initArticleReader();
-      initArticleMermaid();
-    </script>
-  </body>
-</html>
+    initArticleReader();
+    initArticleMermaid();
+  </script>
+</BaseLayout>
