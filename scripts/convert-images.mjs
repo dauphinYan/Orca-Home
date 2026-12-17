@@ -55,11 +55,17 @@ export async function convertImages() {
 
     const relative = path.relative(root, source).replaceAll('\\', '/');
 
+    const gallery = relative.startsWith('src/assets/projects/lock-knock/lock-knock-screenshot-');
+
+    const reference = relative === 'public/reference.png';
+
+    const extension = gallery ? '.avif' : '.webp';
+
     const destination = relative === 'src/assets/projects/sword-world/image.png'
       ? path.join(path.dirname(source), 'architecture.webp')
-      : source.replace(/\.[^.]+$/, '.webp');
+      : source.replace(/\.[^.]+$/, extension);
 
-    const fingerprint = createHash('sha256').update('webp-v1').update(input).digest('hex');
+    const fingerprint = createHash('sha256').update('images-v2').update(input).digest('hex');
 
     let outputExists = false;
 
@@ -81,30 +87,42 @@ export async function convertImages() {
     let output;
 
     try {
-      output = await sharp(input).webp({ lossless: true, effort: 6 }).toBuffer();
+      if (gallery) {
+        const quality = relative.endsWith('-3.png') ? 78 : 70;
+
+        output = await sharp(input).avif({ quality, effort: 8, chromaSubsampling: '4:4:4' }).toBuffer();
+      } else if (reference) {
+        output = await sharp(input).webp({ quality: 94, effort: 6, smartSubsample: true }).toBuffer();
+      } else {
+        output = await sharp(input).webp({ lossless: true, effort: 6 }).toBuffer();
+      }
     } catch (error) {
       console.error(`跳过无法解码的图片：${source} (${error.message})`);
       cache[relative] = { fingerprint, failed: true };
       continue;
     }
 
-    const originalPixels = await visiblePixels(input);
+    let mode = gallery ? 'AVIF' : 'WebP Q94';
 
-    const outputPixels = await visiblePixels(output);
+    if (!gallery && !reference) {
+      const originalPixels = await visiblePixels(input);
 
-    if (!originalPixels.equals(outputPixels)) {
-      throw new Error(`无损验证失败：${source}`);
-    }
+      const outputPixels = await visiblePixels(output);
 
-    let mode = '无损';
+      if (!originalPixels.equals(outputPixels)) {
+        throw new Error(`无损验证失败：${source}`);
+      }
 
-    if (output.length >= input.length) {
-      for (const quality of [90, 85, 80]) {
-        output = await sharp(input).webp({ quality, effort: 6 }).toBuffer();
-        mode = `有损 quality=${quality}`;
+      mode = '无损';
 
-        if (output.length < input.length) {
-          break;
+      if (output.length >= input.length) {
+        for (const quality of [90, 85, 80]) {
+          output = await sharp(input).webp({ quality, effort: 6 }).toBuffer();
+          mode = `有损 quality=${quality}`;
+
+          if (output.length < input.length) {
+            break;
+          }
         }
       }
     }
