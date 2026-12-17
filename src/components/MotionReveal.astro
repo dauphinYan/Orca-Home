@@ -1,5 +1,7 @@
 <script>
-  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const targets = document.querySelectorAll('[data-motion-reveal]');
+
+  if (targets.length > 0 && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -7,8 +9,8 @@
         if (!entry.target.matches(':focus-within')) entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: '0px 0px -24px' });
+    }, { threshold: 0.15, rootMargin: '0px 0px -32px 0px' });
 
-    document.querySelectorAll('[data-motion-reveal]').forEach(element => observer.observe(element));
+    targets.forEach(element => observer.observe(element));
   }
 </script>

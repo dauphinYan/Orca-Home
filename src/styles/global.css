@@ -51,7 +51,7 @@ header:before{content:'';position:absolute;inset:0 auto 0 0;width:145px;backgrou
 .nav-inner > nav{grid-column:2;display:flex;gap:clamp(12px,5vw,57px);height:100%;align-items:center;white-space:nowrap}
 .nav-inner > nav:lang(en){gap:clamp(4px,calc(5vw - 14px),24px)}
 nav a{font-size:20px;font-weight:900;position:relative;padding:10px 3px}
-nav a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:4px;background:var(--pink);transform:scaleX(0)}
+nav a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:4px;background:var(--pink);transform:scaleX(0);transform-origin:left}
 @media(prefers-reduced-motion:no-preference){nav a:after{transition:transform var(--motion-fast) var(--motion-ease)}}
 nav a:is(.active,:hover,:focus-visible){color:var(--pink)}
 nav a:is(.active,:hover,:focus-visible):after{transform:scaleX(1)}

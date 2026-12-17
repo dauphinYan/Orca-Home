@@ -17,11 +17,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .article-overview .article-list-row h3 { transition: translate var(--motion-fast) var(--motion-ease); }
-  .article-overview .article-list-row:focus-visible h3 { translate: 3px; }
-  .article-overview .article-list-row:active h3 { translate: 1px; }
+  .article-overview .article-list-row:focus-visible h3 { translate: 4px; }
+  .article-overview .article-list-row:active h3 { translate: 1px; transition-duration: var(--motion-instant); }
 
   @media (hover: hover) and (pointer: fine) {
-    .article-overview .article-list-row:hover h3 { translate: 3px; }
+    .article-overview .article-list-row:hover h3 { translate: 4px; }
   }
 }
 .article-overview .article-list-row:focus-visible { outline-offset: -3px; }

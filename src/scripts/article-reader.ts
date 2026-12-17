@@ -44,6 +44,7 @@ export function initArticleReader() {
   initArticleOutline();
   initArticleSidebarLayout();
   initArticleFooterClearance();
+  initReadingProgress();
 
   window.addEventListener('site:language-change', () => {
     document.querySelectorAll<HTMLButtonElement>('.code-block-toggle').forEach(button => {
@@ -246,6 +247,34 @@ function initArticleFooterClearance() {
   observer.observe(document.body);
   observer.observe(footer);
   if (actions) observer.observe(actions);
+}
+
+function initReadingProgress() {
+  const bar = document.querySelector<HTMLElement>('[data-reading-progress]');
+
+  if (!bar) return;
+
+  if (CSS.supports('animation-timeline', 'scroll()') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+
+    bar.style.setProperty('--read-progress', progress.toFixed(4));
+  };
+
+  const scheduleUpdate = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
 }
 
 function initArticleSidebarToggle(sidebar: HTMLElement) {

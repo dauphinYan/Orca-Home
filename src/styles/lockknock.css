@@ -26,7 +26,7 @@ h1 { margin: 26px -15px 20px; }
 h1 img { width: 570px; }
 .hero-quote { font: 600 clamp(28px, 3vw, 43px)/1.6 'Noto Serif SC', serif; letter-spacing: 5px; margin: 20px 0; }
 .hero-actions { display: flex; gap: 30px; align-items: center; margin-top: 35px; }
-.gold-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 45px; padding: 16px 25px; background: var(--gold); color: #171412; font-size: 14px; }
+.gold-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 45px; padding: 16px 25px; background: var(--gold); color: #171412; font-size: 14px; position: relative; overflow: hidden; }
 .gold-button:hover { background: #e2c79e; }
 .text-button { font-size: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .hero-bottom { position: absolute; bottom: 26px; left: 6%; right: 6%; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: 2px; }
@@ -64,17 +64,99 @@ figure { margin: 0; min-width: 0; }
 .screenshot-button img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-track { scroll-behavior: smooth; }
-  .screenshot-button img { transition: scale var(--motion-standard) var(--motion-ease); }
-  .screenshot-button:focus-visible img { scale: 1.035; }
-  .gold-button, .gallery-controls button, .gold-button > span { transition: translate var(--motion-fast) var(--motion-ease); }
-  .gold-button:focus-visible > span { translate: 2px 2px; }
 
-  @media (hover: hover) and (pointer: fine) {
-    .screenshot-button:hover img { scale: 1.035; }
-    .gold-button:hover > span { translate: 2px 2px; }
+  .hero-cover {
+    animation: lockknock-cover-settle 1100ms var(--motion-cinematic-ease) backwards;
   }
 
-  .gold-button:active, .gallery-controls button:active { translate: 0 2px; }
+  .game-hero-content .eyebrow {
+    --motion-distance: 10px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) 60ms backwards;
+  }
+
+  .game-hero-content h1 {
+    animation: lockknock-title-unveil var(--motion-cinematic) var(--motion-cinematic-ease) 160ms backwards;
+  }
+
+  .game-hero-content .hero-quote {
+    --motion-distance: 12px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) 300ms backwards;
+  }
+
+  .game-hero-content .hero-actions {
+    --motion-distance: 12px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) 420ms backwards;
+  }
+
+  .hero-bottom {
+    --motion-distance: 8px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) 520ms backwards;
+  }
+
+  .poster-frame.is-revealed {
+    --motion-distance: 16px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) backwards;
+  }
+
+  .about-copy.is-revealed {
+    --motion-distance: 16px;
+    animation: motion-rise-in var(--motion-cinematic) var(--motion-cinematic-ease) 100ms backwards;
+  }
+
+  .gold-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent);
+    transform: translateX(-140%) skewX(-22deg);
+    transition: transform 520ms var(--motion-ease);
+    pointer-events: none;
+  }
+
+  .screenshot-button img {
+    transition: scale 380ms var(--motion-cinematic-ease);
+  }
+
+  .zoom-mark {
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+
+  .gold-button, .gallery-controls button, .gold-button > span {
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+
+  .screenshot-button:focus-visible img { scale: 1.045; }
+  .screenshot-button:focus-visible .zoom-mark { translate: 2px -2px; }
+  .gold-button:focus-visible > span { translate: 3px 3px; }
+  .gold-button:focus-visible::before { transform: translateX(260%) skewX(-22deg); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .screenshot-button:hover img { scale: 1.045; }
+    .screenshot-button:hover .zoom-mark { translate: 2px -2px; }
+    .gold-button:hover > span { translate: 3px 3px; }
+    .gold-button:hover::before { transform: translateX(260%) skewX(-22deg); }
+  }
+
+  .gold-button:active, .gallery-controls button:active {
+    translate: 0 2px;
+    transition-duration: var(--motion-instant);
+  }
+}
+
+@keyframes lockknock-cover-settle {
+  from {
+    opacity: 0.65;
+    scale: 1.06;
+  }
+}
+
+@keyframes lockknock-title-unveil {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.985;
+  }
 }
 .zoom-mark { position: absolute; right: 10px; bottom: 10px; width: 28px; height: 28px; line-height: 28px; background: #101011b0; color: var(--gold); }
 .game-footer { display: flex; justify-content: center; gap: 20px; padding: 28px 6%; font-size: 11px; letter-spacing: 1px; border-top: 1px solid var(--line); color: var(--muted); }

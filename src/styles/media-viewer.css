@@ -23,7 +23,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .media-viewer[open]::backdrop { animation: motion-fade-in var(--motion-fast) ease-out; }
-  .media-viewer[open] .media-viewer-content { animation: motion-fade-in var(--motion-fast) ease-out; }
+  .media-viewer[open] .media-viewer-content { animation: media-viewer-in 200ms var(--motion-ease); }
   .media-viewer-close, .media-viewer-zoom button { transition: scale var(--motion-fast) var(--motion-ease); }
   .media-viewer-close:active, .media-viewer-zoom button:active:not(:disabled) { scale: .92; }
+}
+
+@keyframes media-viewer-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }

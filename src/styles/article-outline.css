@@ -10,5 +10,7 @@
 .article-toc-branch:hover { background: var(--pink); color: var(--paper); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .article-toc-branch { transition: scale var(--motion-instant) var(--motion-spring); }
+  .article-toc-branch:active { scale: .88; }
   .article-toc-branch[data-manual-state='expanded'] ~ ul { animation: motion-fade-in var(--motion-fast) ease-out; }
 }

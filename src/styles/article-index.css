@@ -61,19 +61,43 @@ html[lang="en"] .article-index :is(h1, h2, h3) { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.featured-section-card, .recommended-card, .latest-card) { transition: translate var(--motion-fast) var(--motion-ease); }
-  .featured-section-card strong { display: inline-block; transition: translate var(--motion-fast) var(--motion-ease); }
-  :is(.recommended-card, .latest-card) .round-arrow { transition: rotate var(--motion-fast) var(--motion-ease); }
-  .featured-section-card:focus-visible strong { translate: 3px; }
-  :is(.recommended-card, .latest-card):focus-visible .round-arrow { rotate: -30deg; }
-
-  @media (hover: hover) and (pointer: fine) {
-    :is(.featured-section-card, .recommended-card, .latest-card):hover { translate: 0 -3px; }
-    .featured-section-card:hover strong { translate: 3px; }
-    :is(.recommended-card, .latest-card):hover .round-arrow { rotate: -30deg; }
+  :is(.featured-section-card, .recommended-card, .latest-card) {
+    transition: translate var(--motion-fast) var(--motion-ease);
   }
 
-  :is(.featured-section-card, .recommended-card, .latest-card):active { translate: 0 1px; }
+  .featured-section-card strong {
+    display: inline-block;
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+
+  .featured-section-stamp {
+    transition: rotate var(--motion-standard) var(--motion-spring);
+  }
+
+  :is(.recommended-card, .latest-card) .round-arrow {
+    transition:
+      rotate var(--motion-standard) var(--motion-spring),
+      scale var(--motion-fast) var(--motion-spring);
+  }
+
+  .featured-section-card:focus-visible strong { translate: 4px; }
+  .featured-section-card:focus-visible .featured-section-stamp { rotate: 2deg; }
+  :is(.recommended-card, .latest-card):focus-visible .round-arrow { rotate: -42deg; scale: 1.06; }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.featured-section-card, .recommended-card, .latest-card):hover {
+      translate: -2px -3px;
+    }
+
+    .featured-section-card:hover strong { translate: 4px; }
+    .featured-section-card:hover .featured-section-stamp { rotate: 2deg; }
+    :is(.recommended-card, .latest-card):hover .round-arrow { rotate: -42deg; scale: 1.06; }
+  }
+
+  :is(.featured-section-card, .recommended-card, .latest-card):active {
+    translate: 2px 2px;
+    transition-duration: var(--motion-instant);
+  }
 }
 
 .latest-section { border-bottom: 0; }

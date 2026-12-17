@@ -37,7 +37,7 @@ const promotionalVideoEmbedUrl = 'https://player.bilibili.com/player.html?isOuts
       <section class="game-hero" aria-labelledby="game-title">
         <img class="hero-cover" src={cover} alt="提灯的角色站在门口，身后暗处浮现触手" fetchpriority="high" />
         <div class="hero-shade"></div>
-        <div class="game-hero-content" data-motion-intro>
+        <div class="game-hero-content">
           <p class="eyebrow">AN INDIE GAME BY ORCA</p>
           <h1 id="game-title"><img src={title} width="811" height="293" alt="洛克的迷宫 · Lock Knock" /></h1>
           <p class="hero-quote">门后，是未知。<br />而你，必须向前。</p>
@@ -75,7 +75,7 @@ const promotionalVideoEmbedUrl = 'https://player.bilibili.com/player.html?isOuts
         <div class="about-copy" data-motion-reveal><p class="eyebrow">01 / INTO THE UNKNOWN</p><h2>踏入迷宫，<br /><em>直面未知。</em></h2><p class="intro">{project.description}</p><p class="subtle">一场围绕探索与逃生展开的冒险。诡异的环境、潜伏的恶灵与怪物，共同构成这座迷宫的危险。</p><ul class="game-tags">{project.tags.map(tag => <li>{tag}</li>)}</ul><dl class="game-facts"><div><dt>舞台装置</dt><dd>GrewGame</dd></div><div><dt>开发引擎</dt><dd>Unreal Engine</dd></div><div><dt>游戏风格</dt><dd>克苏鲁 · 诡异</dd></div></dl></div>
       </section>
       <section class="gallery-section game-section" id="gallery">
-        <div class="section-heading" data-motion-reveal><div><p class="eyebrow">02 / GLIMPSES OF THE MAZE</p><h2>来自迷宫的切片</h2></div><div class="gallery-controls"><button type="button" data-gallery-direction="-1" aria-label="查看上一张切片">←</button><button type="button" data-gallery-direction="1" aria-label="查看下一张切片">→</button></div></div>
+        <div class="section-heading"><div><p class="eyebrow">02 / GLIMPSES OF THE MAZE</p><h2>来自迷宫的切片</h2></div><div class="gallery-controls"><button type="button" data-gallery-direction="-1" aria-label="查看上一张切片">←</button><button type="button" data-gallery-direction="1" aria-label="查看下一张切片">→</button></div></div>
         <div class="gallery-track" aria-label="游戏画面切片">{screenshots.map((image, index) => <figure><button class="screenshot-button" data-image={image} data-index={index} aria-label={`放大查看迷宫切片 ${index + 1}`}><img src={image} alt={`洛克的迷宫游戏画面 ${index + 1}`} loading="lazy" /><span class="zoom-mark" aria-hidden="true">↗</span></button></figure>)}</div>
       </section>
     </main>

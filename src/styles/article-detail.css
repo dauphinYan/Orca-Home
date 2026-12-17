@@ -58,21 +58,61 @@ html[lang="en"] .blog-post h1 { letter-spacing: -1px; line-height: 1.2; }
 .article-body pre.astro-code code { display: block; font-family: inherit; min-width: max-content; }
 .article-body pre.astro-code .line { min-height: 1.75em; }
 .article-body pre.astro-code span[style*='--shiki-light'] { color: var(--shiki-light) !important; }
+.reading-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--lime));
+  transform-origin: left;
+  transform: scaleX(var(--read-progress, 0));
+  pointer-events: none;
+}
+
 .back-to-top { background: var(--lime); border: 2px solid var(--ink); bottom: calc(28px + var(--article-footer-clearance, 0px)); box-shadow: 4px 4px 0 var(--pink); color: var(--media); cursor: pointer; font-family: 'Arial Black', Arial, sans-serif; font-size: 11px; font-weight: 900; letter-spacing: .8px; padding: 12px 10px; position: fixed; right: 28px; transform: rotate(-4deg); z-index: 2; }
 .back-to-top:is(:hover, :focus-visible) { background: var(--pink); box-shadow: 2px 2px 0 var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .back-to-top { transition: rotate var(--motion-fast) var(--motion-ease); }
-  .back-to-top:not([hidden]) {
-    --motion-distance: 5px;
-    animation: motion-reveal-in var(--motion-fast) var(--motion-ease);
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      animation: reading-progress-fill linear both;
+      animation-timeline: scroll(root);
+    }
   }
 
-  .back-to-top:focus-visible { rotate: 4deg; }
+  .back-to-top {
+    transition:
+      rotate var(--motion-fast) var(--motion-spring),
+      translate var(--motion-fast) var(--motion-spring);
+  }
+
+  .back-to-top:not([hidden]) {
+    --motion-distance: 8px;
+    animation: motion-rise-in var(--motion-fast) var(--motion-spring);
+  }
+
+  .back-to-top:focus-visible {
+    rotate: 4deg;
+    translate: 0 -2px;
+  }
 
   @media (hover: hover) and (pointer: fine) {
-    .back-to-top:hover { rotate: 4deg; }
+    .back-to-top:hover {
+      rotate: 4deg;
+      translate: 0 -2px;
+    }
   }
+
+  .back-to-top:active {
+    translate: 2px 2px;
+    transition-duration: var(--motion-instant);
+  }
+}
+
+@keyframes reading-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @media (max-width: 1500px) { .article-decor { display: none; } }
 @media (max-width: 720px) {

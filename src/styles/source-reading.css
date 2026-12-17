@@ -16,8 +16,8 @@
 .source-reading-page [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .source-topics button, [data-source-reset] { transition: scale var(--motion-fast) var(--motion-ease); }
-  .source-topics button:active, [data-source-reset]:active { scale: .97; }
+  .source-topics button, [data-source-reset] { transition: scale var(--motion-instant) var(--motion-spring); }
+  .source-topics button:active, [data-source-reset]:active { scale: .96; }
   [data-source-empty]:not([hidden]) { animation: motion-fade-in var(--motion-fast) ease-out; }
 }
 

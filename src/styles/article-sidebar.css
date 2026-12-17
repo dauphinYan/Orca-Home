@@ -9,8 +9,8 @@
 .article-sidebar-toggle[hidden] { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .article-sidebar-toggle { transition: translate var(--motion-fast) var(--motion-ease); }
-  .article-sidebar-toggle:active { translate: 0 2px; }
+  .article-sidebar-toggle { transition: translate var(--motion-instant) var(--motion-ease); }
+  .article-sidebar-toggle:active { translate: 2px 2px; }
 }
 @media (min-width: 721px) {
   .article-sidebar--floating.is-compact { bottom: calc(76px + var(--article-footer-clearance, 0px)); display: block; left: 24px; max-height: min(65dvh, 600px); pointer-events: none; top: auto; visibility: hidden; z-index: 4; }
@@ -30,10 +30,16 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @media (max-width: 720px) {
-    .article-sidebar--floating.is-mobile-open { animation: motion-reveal-in var(--motion-standard) var(--motion-ease); }
+    .article-sidebar--floating.is-mobile-open {
+      --motion-distance: 10px;
+      animation: motion-rise-in var(--motion-standard) var(--motion-ease);
+    }
   }
 
   @media (min-width: 721px) {
-    .article-sidebar--floating.is-compact.is-mobile-open { animation: motion-reveal-in var(--motion-standard) var(--motion-ease); }
+    .article-sidebar--floating.is-compact.is-mobile-open {
+      --motion-distance: 10px;
+      animation: motion-rise-in var(--motion-standard) var(--motion-ease);
+    }
   }
 }
