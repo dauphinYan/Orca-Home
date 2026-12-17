@@ -129,23 +129,34 @@ function initArticleOutline() {
 
   const setBranchExpanded = (item: HTMLLIElement, expanded: boolean) => {
     const button = item.querySelector<HTMLButtonElement>(':scope > .article-toc-branch');
+
     if (!button) return;
+
     if (button.getAttribute('aria-expanded') === String(expanded)) return;
+
+    const children = item.querySelector<HTMLElement>(':scope > .article-toc-children');
+
     item.classList.toggle('is-collapsed', !expanded);
     button.setAttribute('aria-expanded', String(expanded));
-    button.textContent = expanded ? '−' : '+';
+
+    if (children) children.inert = !expanded;
   };
+
   const renderNodes = (nodes: TocNode[]) => {
     const list = document.createElement('ul');
+
     nodes.forEach(node => {
       const item = document.createElement('li');
       const link = document.createElement('a');
+
       link.href = `#${node.heading.id}`;
       link.textContent = node.heading.textContent;
       link.dataset.tocTarget = node.heading.id;
       item.append(link);
+
       if (node.children.length > 0) {
         const branch = document.createElement('button');
+
         branch.type = 'button';
         branch.className = 'article-toc-branch';
         branch.setAttribute('aria-label', localize(`展开或收起${node.heading.textContent}`, `Expand or collapse ${node.heading.textContent}`));
@@ -153,15 +164,24 @@ function initArticleOutline() {
           event.preventDefault();
           event.stopPropagation();
           const expanded = item.classList.contains('is-collapsed');
+
           branch.dataset.manualState = expanded ? 'expanded' : 'collapsed';
           setBranchExpanded(item, expanded);
         });
+
+        const children = document.createElement('div');
+
+        children.className = 'article-toc-children';
+        children.append(renderNodes(node.children));
+
         item.prepend(branch);
-        item.append(renderNodes(node.children));
+        item.append(children);
         setBranchExpanded(item, false);
       }
+
       list.append(item);
     });
+
     return list;
   };
   tocList.append(renderNodes(root.children));
