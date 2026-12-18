@@ -1,6 +1,6 @@
 ---
 title: "AActor、APawn、ACharacter 源码解读"
-description: ""
+description: "三者的区别，生命周期讲解。"
 publishedAt: 2026-09-22
 tags:
   - Unreal Engine
@@ -30,15 +30,7 @@ Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h
 class AActor : public UObject
 ```
 
-`UObject` 本身不是一个“世界实体”，而 `AActor`：
-
-```
-UWorld
-ULevel
-AActor
-```
-
-开始拥有明确的 World / Level 上下文。
+`UObject` 本身不是一个“世界实体”，而 `AActor`：开始拥有明确的 World / Level 上下文。
 
 ### 2. Transform 与场景层级
 
@@ -69,7 +61,6 @@ SetActorTransform()
 Actor 是一组 Component 的宿主，因此可以看到不少相关的方法：
 
 ```cpp
-/** Searches components array and returns first encountered component of the specified class, native version of GetComponentByClass */
 ENGINE_API virtual UActorComponent* FindComponentByClass(const TSubclassOf<UActorComponent> ComponentClass) const;
 
 
@@ -105,11 +96,11 @@ ENGINE_API void RemoveInstanceComponent(UActorComponent* Component);
 ENGINE_API void ClearInstanceComponents(bool bDestroyComponents);
 ```
 
->**这里补充一个和性能相关的点：**
->
->关于 `TInlineAllocator`：注释里特意强调了推荐用它，主要是为了性能优化。
->
->在 UE 开发里，如果用默认的 `HeapAllocator`，每次 `Add` 都可能触发堆内存分配；而用 `TInlineAllocator` 可以在栈上预留一小块空间，对于这种临时遍历组件的场景，能省下不少内存分配的开销。
+**这里补充一个和性能相关的点：**
+
+关于 `TInlineAllocator`：注释里特意强调了推荐用它，主要是为了性能优化。
+
+在 UE 开发里，如果用默认的 `HeapAllocator`，每次 `Add` 都可能触发堆内存分配；而用 `TInlineAllocator` 可以在栈上预留一小块空间，对于这种临时遍历组件的场景，能省下不少内存分配的开销。
 
 ### 4. 生命周期
 
@@ -161,9 +152,8 @@ Actor 和 Component 的生命周期整体可划分为四个阶段：
 > - 蓝图生成类，蓝图类首次加载、编译或重新编译
 > - 动态加载类，运行时按需加载并初始化对应的类
 >
-> UE 中每个 `UClass` 都维护一个 CDO，用于保存类的默认属性。
->
-> CDO 通常在类注册、加载和初始化过程中创建。对于原生 C++ 类，通常发生在引擎启动或模块加载阶段；对于蓝图类，通常发生在蓝图加载或编译阶段。
+> UE 中每个 `UClass` 都维护一个 CDO，用于保存类的默认属性。此后每创建一个该类的对象，直接把默认属性值拷贝一份即可。
+
 
 `PostLoad`（仅从磁盘/关卡加载时）：资产反序列化完成。
 
@@ -189,13 +179,17 @@ PostInitializeComponents 所有组件已初始化完毕
 
 先遍历分发所有 Component 的 BeginPlay()，然后再执行 Actor 自身的 BeginPlay()。
 
+如果是多人联机，还涉及到属性同步的回调 OnRep 以及 RPC 通信。 
+
 #### 阶段四：销毁与垃圾回收
 
-显式销毁：Destroy() → UWorld::DestroyActor() → Destroyed()（内部触发 EndPlay(Destroyed)）→ 从关卡的 Actor 列表移除 → 注销组件 → 标记为垃圾。
+显式销毁：Destroy() → EndPlay(Destroyed) -> OnDestroyed 回调 → 从关卡的 Actor 列表移除 → 注销组件 → 标记为垃圾。
 
 关卡卸载：触发 EndPlay。
 
 GC 阶段（垃圾回收）：BeginDestroy() -> FinishDestroy() -> C++ 析构并释放内存。
+
+> 在销毁时，主动调用 Destroy 方法，先走 EndPlay 来清理业务和组件的状态，之后再触发 OnDestroyed 回调；接着将 Actor 从关卡中移除、注销组件和 Tick，并标记为垃圾，等待下一次 GC 时回收内存。
 
 ### 5. Spawn / Destroy
 
@@ -225,12 +219,6 @@ Actor 提供：
 UPROPERTY(EditDefaultsOnly, Category=Tick)
 struct FActorTickFunction PrimaryActorTick;
 
-/** 
- *	Function called every frame on this Actor. Override this function to implement custom logic to be executed every frame.
- *	Note that Tick is disabled by default, and you will need to check PrimaryActorTick.bCanEverTick is set to true to enable it.
- *
- *	@param	DeltaSeconds	Game time elapsed during last frame modified by the time dilation
- */
 ENGINE_API virtual void Tick( float DeltaSeconds );
 ```
 
@@ -445,7 +433,7 @@ ENGINE_API virtual UPawnMovementComponent* GetMovementComponent() const;
 
 在传送、出生点设置、编辑器工具或一次性位置修正，可使用SetActorLocation调整位置，但若是Pawn持续移动时，应当避免使用SetActorLocation，通常移动组件会处理输入消费、碰撞处理、移动模式、网络同步等等。
 
-因此借助`AddMovementInput` 由 MovementComponent 计算并执行最终移动。
+因此借助 `AddMovementInput` 由 MovementComponent 计算并执行最终移动。
 
 ```cpp
 /**
@@ -661,4 +649,4 @@ Actor、Component、Pawn、Character 的职责差异，以及如何避免角色�
 >
 > 
 >
-> 组件通常伴随Owner存活，可按照职责划分组件，并挂载到角色身上，例如战斗组件、背包组件等等，这样可避免角色类膨胀；
+> 组件通常伴随 Owner 存活，可按照职责划分组件，并挂载到角色身上，例如战斗组件、背包组件等等，这样可避免角色类膨胀；

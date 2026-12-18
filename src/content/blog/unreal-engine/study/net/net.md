@@ -1,0 +1,93 @@
+---
+title: "Unreal Engine 基础架构"
+description: "UE 网络基础架构讲解"
+publishedAt: 2026-12-18
+tags:
+  - Unreal Engine
+  - Net
+draft: true
+---
+
+## 网络架构
+
+虚幻引擎默认采用的是基于权威服务器的 C/S 架构。 
+
+它的核心机制在于：服务器拥有游戏状态的绝对控制权，所有的核心逻辑判定都是在服务器执行的。客户端本质上是服务器状态的投影，主要负责采集玩家的输入发送给服务器，以及接收服务器下发的状态数据进行渲染表现。 
+
+### Dedicated Server
+
+Dedicated Server 的特点是运行在远程机房或云端的独立进程，它不负责渲染，没有本地玩家，属于纯逻辑运算。 
+
+好处就是所有玩家通过网络连接它，网络延迟相对公平，没有本地渲染的开销，可以全部用于逻辑计算，以承载更多的玩家，不会因某个玩家的退出而导致对局中断。 
+
+适用于强竞技性、大规模多人在线游戏。 
+
+### Listen Server
+
+由一台玩家的主机同时承担服务器和客户端的任务。 
+
+好处就是部署和连接成本较低，但存在明显的主机优势，因为零延迟，并且主机配置要求较高，因为需同时负责逻辑以及渲染，并且主机玩家掉线会导致对局中断。 
+
+适用场景就是局域网联机、小型游戏。 
+
+### NetMode
+
+网络模式，用于描述当前游戏实例处于什么运行环境。 
+
+NM_Standalone：单机模式，纯本地运行，不涉及网络连接，所有逻辑在本地执行。 
+
+NM_DedicatedServer：独立服务器模式，无渲染纯逻辑的独立服务端进程，没有本地玩家。 
+
+NM_ListenServer：监听服务器模式，某一台客户端兼任服务器，既由本地玩家渲染，又负责其他连入客户端的逻辑。 
+
+NM_Client：客户端模式，连接服务器的客户端，负责采集输入、发送和接收请求、渲染表现。 
+
+### NetRole
+
+网络角色是对象级别的概念，用来描述一个 Actor 在当前端拥有怎样的控制权，在 UE 中，每个 Actor 都拥有两个网络角色属性，分别是 LocalRole 和 RemoteRole，它们是相对于当前运行端而言的。
+
+LocalRole 表示这个 Actor 在当前端是什么角色。  
+
+RemoteRole 表示这个 Actor 在对端是什么角色。 
+
+#### Role 的类型
+
+ROLE_Authority：权威端，拥有该 Actor 的绝对控制权，负责核心逻辑的计算和状态同步。 通常网络同步的 Actor 在服务器上都是 Authority；如果是一个仅在客户端本地生成的纯表现 Actor，它在客户端上也是 Authority。
+
+ROLE_AutonomousProxy：自主代理，通常指客户端正在控制的 Pawn。它虽然没有权威性，但可以执行客户端预测，并且可以向服务端发送 RPC 调用。 
+
+ROLE_SimulatedProxy：模拟代理，指其他玩家的 Pawn 或场景中受服务器控制的同步物体。客户端不能直接控制它，只能接收服务端下发的状态数据，模拟它的表现。 
+
+ROLE_None：不参与网络同步的默认状态。
+
+#### 设计思想
+
+为什么代理要拆分成 AutonomousProxy 和 SimulatedProxy 两种？
+
+主要目的是为了兼顾这个操作手感以及带宽性能的消耗。玩家控制的自主代理需要极低的响应延迟，因此赋予它客户端预测、服务器校正以及 RPC 调用的能力。 而其他玩家的模拟代理只需要在视觉表现上平滑即可，因此无需额外的预测矫正逻辑，这样可以极大地节省带宽与性能的损耗。 
+
+## Ownership（所有权）
+
+在网络同步过程中，Ownership 详细描述的是一个 Actor 归属于哪个客户端的连接。 
+
+### Owner Chain
+
+在 UE 中，每个 Actor 都有一个 Owner 指针。引擎需要判断某个 Actor 属于哪个客户端时，会调用 GetNetConnection，沿着 Owner 指针不断向上追溯，直到找到第一个直接拥有 NetConnection 的 Actor。对于玩家操纵的角色，通常是 PlayerController。 
+
+- 武器 (Weapon) $\rightarrow$ Owner 是 角色 (Character) $\rightarrow$ Owner 是 PlayerController $\rightarrow$ 绑定 客户端 A 的 UNetConnection
+
+- 场景中的门、保险，它的 Owner 为空，因此它就不属于任何一个客户端。 
+
+### 核心作用
+
+1. 决定 RPC 调用权限。客户端只能对自己拥有的 Actor 发起 Server RPC 调用。如果客户端对没有所有权的 Actor 调用 Server RPC，则会被丢弃。 服务器调用 Client RPC 时，正式通过 Actor 的 OwnerChain 找到对应的 UNetConnection 把消息传递给客户端。 
+2. 控制条件属性同步。 配合 DOREPLIFETIME_CONDITION 实现精准的同步控制。例如，对于 COND_OwnerOnly，仅同步给拥有者；对于 COND_SkipOwner，它会跳过拥有者，仅同步给其他客户端。 
+3. 影响网络相关性。在默认的相关性判断中，如果一个 Actor 的 Owner 是当前客户端，那么会被判定为强相关，即使超出了裁剪范围，也会保持同步，确保玩家自己的关键对象，比如召唤物、装备道具，不会莫名消失。 
+
+### 实际场景
+
+“场景里有一扇门（或宝箱），玩家靠近按 F 想打开它，如果直接在门的 Actor 上调用 Server RPC 为什么会失败？工程中怎么解决？”
+
+因为场景里的门没有 Owner，客户端不具备它的所有权。 
+
+通常是给客户端的 PlayerController 提供一个交互的 RPC 调用，将门的指针传给服务器，再由服务器校验合法性，然后将结果返回。 
