@@ -7,7 +7,7 @@ import { routes } from '@/config/routes';
 import { site } from '@/config/site';
 import { formatPostDate, getLatestUpdatedAt } from '@/lib/blog/dates';
 import { getPublishedBlogPosts } from '@/lib/blog/posts';
-import { buildSourceReadingSection, getSourceReadingTopics, pickSourceReadingHighlights } from '@/lib/blog/source-reading';
+import { buildSourceReadingSection } from '@/lib/blog/source-reading';
 import { joinTagLabels } from '@/lib/blog/tags';
 
 const blogPosts = await getPublishedBlogPosts();
@@ -18,7 +18,7 @@ const latestUpdatedAt = getLatestUpdatedAt(blogPosts);
 
 const sourceReading = buildSourceReadingSection(blogPosts);
 
-const highlightedPosts = pickSourceReadingHighlights(sourceReading.articles);
+const recommendedPosts = blogPosts.slice(0, 5);
 ---
 <BaseLayout
   title="文章 - Orca丶"
@@ -42,13 +42,13 @@ const highlightedPosts = pickSourceReadingHighlights(sourceReading.articles);
         <h2 id="recommended-title">推荐阅读</h2>
         <a href={routes.sourceReading}>查看全部源码解读 ↗</a>
       </div>
-      {highlightedPosts.length > 0 ? (
+      {recommendedPosts.length > 0 ? (
         <ul class="article-list">
-          {highlightedPosts.map(post => (
-            <ArticleListRow post={post} topics={joinTagLabels(getSourceReadingTopics(post), 'Unreal Engine')} />
+          {recommendedPosts.map(post => (
+            <ArticleListRow post={post} topics={joinTagLabels(post.data.tags, 'DEVLOG')} />
           ))}
         </ul>
-      ) : <p class="article-empty">源码解读文章正在整理中。</p>}
+      ) : <p class="article-empty">第一篇文章正在准备中。</p>}
     </section>
 
     <section class="article-section" aria-labelledby="featured-sections-title">
