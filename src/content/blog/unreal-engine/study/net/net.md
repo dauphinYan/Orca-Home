@@ -92,3 +92,50 @@ Dedicated Server 的特点是运行在远程机房或云端的独立进程，它
 因为场景里的门没有 `Owner`，客户端不具备它的所有权。
 
 通常是给客户端的 `PlayerController` 提供一个交互的 RPC 调用，将门的指针传给服务器，再由服务器校验合法性，然后将结果返回。
+
+## 属性同步
+
+在 UE 中，属性同步是单向的，只能由服务器同步到客户端，实现网络同步通常需要以下步骤：
+
+- 开启 Actor 的复制开关：在 Actor 的构造函数中设置 bReplicates = true;（如果是组件 UActorComponent，则调用 SetIsReplicatedByDefault(true);，且其所属的 Actor 也必须开启 bReplicates）。
+- 标记同步属性：在头文件中，使用 UPROPERTY(Replicated) 或 UPROPERTY(ReplicatedUsing = OnRep_函数名) 宏标记需要同步的成员变量。
+- 注册同步列表：重写虚函数 GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const，调用父类实现后，使用 DOREPLIFETIME(类名, 变量名)（或带条件的 DOREPLIFETIME_CONDITION）将变量注册进去。
+
+### 条件属性同步
+
+默认情况下，使用 DOREPLIFETIME 注册的属性一旦在服务器上发生变化，就会同步给所有对该 Actor 网络相关的客户端。
+
+而在实际项目中，很多数据并不需要广播给所有人。通过使用不同的同步条件，精细化控制同步的范围与时机。 
+
+常见的有：
+
+- COND_OwnerOnly：只同步给拥有该 Actor 所有权（Owner 链条指向自己）的客户端。如背包物品、金币数量。
+- COND_SkipOwner：同步给除了拥有者以外的所有其他相关客户端。用于本地已经通过输入或预测处理过、不需要服务器回传覆盖的数据。
+- COND_InitialOnly：仅初始同步一次，常用于生成后基本不变的静态配置数据，如角色外观 ID、阵营 ID。
+- COND_SimulatedOnly：只同步给 LocalRole == ROLE_SimulatedProxy 的客户端。常用于给旁观者做平滑插值或表现模拟的数据。
+- COND_Custom：自定义条件。配合重写 PreReplication() 函数和 DOREPLIFETIME_ACTIVE_OVERRIDE 宏。
+
+
+### Replicated 和 ReplicatedUsing（RepNotify）
+
+- Replicated（纯数据同步）：仅负责将服务器上的变量值同步并覆盖到客户端，客户端静默更新数据，不会触发任何回调。
+- ReplicatedUsing（RepNotify，带回调的同步）：当服务器修改该变量、且新值同步到达客户端时，客户端会自动触发这个回调函数。
+
+> C++ 中：服务器修改了 ReplicatedUsing 变量，不会自动触发服务器本地的 OnRep 函数，只有客户端在收到网络同步后才会触发。如果在 Listen Server（监听服务器） 模式下，主机既是服务器又是本地玩家，为了保证主机也能触发表现更新，必须在服务器修改变量后手动调用一次 OnRep 函数。
+> 
+> 蓝图中：在蓝图里对一个 RepNotify 变量执行 Set 节点赋值时，引擎底层会自动在本地（包括服务器和客户端）隐式调用一次 OnRep 函数。
+
+
+### OnRep_
+
+UE 支持在 OnRep 函数的参数列表中传入一个与该变量同类型的参数，会自动保存旧值：
+
+```cpp
+UFUNCTION() void OnRep_Health(float OldHealth);
+```
+
+UE 的属性同步采用“脏对比”机制，服务器会对比当前值与上一次同步的值，只有值确实发生变化时才会下发并触发客户端的 OnRep。如必须触发，则设置同步状态为 `REPNOTIFY_Always`：
+
+```cpp
+DOREPLIFETIME_CONDITION_NOTIFY(类名, 变量名, COND_None, REPNOTIFY_Always)
+```
