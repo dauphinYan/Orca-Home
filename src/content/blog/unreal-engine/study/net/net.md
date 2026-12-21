@@ -16,6 +16,8 @@ draft: false
 
 它的核心机制在于：服务器拥有游戏状态的绝对控制权，所有的核心逻辑判定都是在服务器执行的。客户端本质上是服务器状态的投影，主要负责采集玩家的输入发送给服务器，以及接收服务器下发的状态数据进行渲染表现。
 
+![独立服务器由 A、B 远程连接，监听服务器由玩家 A 托管，玩家 B 远程连接](./net.assets/server-modes.svg)
+
 ### Dedicated Server
 
 Dedicated Server 的特点是运行在远程机房或云端的独立进程，它不负责渲染，没有本地玩家，属于纯逻辑运算。
@@ -62,6 +64,8 @@ Dedicated Server 的特点是运行在远程机房或云端的独立进程，它
 
 `ROLE_None`：不参与网络同步的默认状态。
 
+![玩家 A 的 Pawn 在服务器是 Authority，在客户端 A 是 AutonomousProxy，在客户端 B 是 SimulatedProxy](./net.assets/pawn-roles.svg)
+
 #### 设计思想
 
 为什么代理要拆分成 `AutonomousProxy` 和 `SimulatedProxy` 两种？
@@ -92,6 +96,8 @@ Dedicated Server 的特点是运行在远程机房或云端的独立进程，它
 因为场景里的门没有 `Owner`，客户端不具备它的所有权。
 
 通常是给客户端的 `PlayerController` 提供一个交互的 RPC 调用，将门的指针传给服务器，再由服务器校验合法性，然后将结果返回。
+
+![玩家通过自己的 PlayerController 发起开门请求，服务器校验后将门的状态复制给相关客户端](./net.assets/door-interaction.svg)
 
 ## 属性同步
 
@@ -160,6 +166,8 @@ DOREPLIFETIME_CONDITION_NOTIFY(类名, 变量名, COND_None, REPNOTIFY_Always)
 - UActorChannel：每个需要网络同步的 Actor 在该连接上对应一个独立的 ActorChannel，负责该 Actor 的属性同步与 RPC。
 - UVoiceChannel：专门用于传输语音数据。
 
+![传统复制中，服务端的 UNetDriver 管理多条连接，同一扇门在每条相关连接上有独立的 UActorChannel](./net.assets/driver-connections.svg)
+
 ### 传输协议
 
 UE 的网络层默认使用的是 UDP 协议，核心原因在于实时多人游戏对低延迟的极致要求，而 TCP 机制与游戏场景存在天然冲突。 
@@ -177,6 +185,8 @@ UE 的网络层默认使用的是 UDP 协议，核心原因在于实时多人游
 3. Bunch（数据块）与分包/合包。各个 UChannel 产生的业务数据称为 Bunch。发送时，UNetConnection 会把多个小的 Bunch 打包成一个 Pakct 进行发送，以**减少包头开销**。如果单个 Bunch 超过了最大传输单元，则会被标记分片进行分包。接收端收集分片，再进行重新拼接。 
 
 4. 通道级可靠序列号与重传。对于标记为**可靠**的 Bunch，每个 UChannel 会独立维护一套递增的可靠序列号（OutReliable / InReliable），并将已发送且未收到 ACK 的可靠 Bunch 缓存在发送队列中。 一旦收到 NAK 或超时未确认，则发送端会从缓冲区中取出这些可靠的 Bunch 打包重传。 接收端则依据 UnReliable 保证可靠消息严格按序到达，对于乱序到达的先暂存,等前序包到后再依次处理。 
+
+![Packet 41 丢失后，发送端根据确认信息将可靠 Bunch 7 放入新包重传，不可靠 Bunch 不重传](./net.assets/reliable-bunch.svg)
 
 > **既然 UE 在应用层也做了重传和按序交付，那它和 TCP 相比，究竟是怎么缓解‘队头阻塞’的？**
 >

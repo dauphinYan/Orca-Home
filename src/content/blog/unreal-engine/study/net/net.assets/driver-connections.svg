@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 480 272" role="img" aria-labelledby="title desc">
+  <title id="title">服务端的网络驱动、连接与通道</title>
+  <desc id="desc">传统复制中，一个 UNetDriver 管理多条连接。同一扇门复制给两个客户端时，每条连接都有自己的 UActorChannel。</desc>
+  <style>
+    :root { --ink:#192238; --sub:#50596d; --base:#fff; --soft:#f5f6fa; --rule:#d8dde8; --line:#8894ab; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --green:#196b4b; --mint:#e8f7ef; --leaf:#a2d8bc }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#f0f2fb; --sub:#bbc4d6; --base:#20232e; --soft:#292e3b; --rule:#454c5e; --line:#8e9bb5; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --green:#8be0b3; --mint:#203f35; --leaf:#417b63 }
+    }
+    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  </style>
+  <defs>
+    <g id="rack" fill="none" stroke-width="2"><rect x="1" y="2" width="26" height="10" rx="2"/><rect x="1" y="16" width="26" height="10" rx="2"/><path d="M6 7h.1M6 21h.1M18 7h4M18 21h4"/></g>
+    <g id="door" fill="none" stroke-width="2"><path d="M2 25h24M5 25V3h17v22M6 4l12 3v18M14 16h.1"/></g>
+  </defs>
+  <rect x=".5" y=".5" width="479" height="271" rx="14" fill="var(--base)"/>
+  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 78V96M126 114V102q0-6 6-6H348q6 0 6 6V114" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+    <rect x="110" y="16" width="260" height="62" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
+    <use href="#rack" transform="translate(132 33) scale(1)" stroke="var(--blue)"/>
+    <text x="258" y="43" fill="var(--blue)" font-size="19" font-weight="700">UNetDriver</text>
+    <text x="258" y="65" fill="var(--blue)" font-size="16">ClientConnections</text>
+    <rect x="17" y="114" width="218" height="142" rx="9" fill="var(--soft)" stroke="var(--rule)"/>
+    <text x="126" y="139" fill="var(--ink)" font-size="18" font-weight="700">UNetConnection</text>
+    <text x="126" y="162" fill="var(--sub)" font-size="16">连接客户端 A</text>
+    <rect x="28" y="175" width="196" height="30" rx="6" fill="var(--base)" stroke="var(--rule)"/>
+    <text x="126" y="196" fill="var(--ink)" font-size="16">UControlChannel</text>
+    <rect x="28" y="213" width="196" height="32" rx="6" fill="var(--mint)" stroke="var(--leaf)"/>
+    <use href="#door" transform="translate(38 219) scale(0.714)" stroke="var(--green)"/>
+    <text x="137" y="235" fill="var(--green)" font-size="16" font-weight="700">UActorChannel · 门</text>
+    <rect x="245" y="114" width="218" height="142" rx="9" fill="var(--soft)" stroke="var(--rule)"/>
+    <text x="354" y="139" fill="var(--ink)" font-size="18" font-weight="700">UNetConnection</text>
+    <text x="354" y="162" fill="var(--sub)" font-size="16">连接客户端 B</text>
+    <rect x="256" y="175" width="196" height="30" rx="6" fill="var(--base)" stroke="var(--rule)"/>
+    <text x="354" y="196" fill="var(--ink)" font-size="16">UControlChannel</text>
+    <rect x="256" y="213" width="196" height="32" rx="6" fill="var(--mint)" stroke="var(--leaf)"/>
+    <use href="#door" transform="translate(266 219) scale(0.714)" stroke="var(--green)"/>
+    <text x="365" y="235" fill="var(--green)" font-size="16" font-weight="700">UActorChannel · 门</text>
+  </g>
+</svg>

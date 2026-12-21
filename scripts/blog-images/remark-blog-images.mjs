@@ -67,6 +67,11 @@ export function remarkBlogImages({ base = '/' } = {}) {
 
       const info = await stat(source);
 
+      // 交给 Astro 原生处理，保留矢量图和明暗主题样式。
+      if (path.extname(source).toLowerCase() === '.svg') {
+        continue;
+      }
+
       const key = `${source}:${info.mtimeMs}:${info.size}`;
 
       if (!blogImageRegistry.has(key)) {

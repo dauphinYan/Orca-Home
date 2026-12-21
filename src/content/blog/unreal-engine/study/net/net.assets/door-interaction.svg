@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="375" viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+  <title id="title">玩家按 F 开门</title>
+  <desc id="desc">客户端 A 通过自己的 PlayerController 发起 Server RPC。服务器校验后修改门的状态，相关客户端收到属性更新，触发 OnRep。</desc>
+  <style>
+    :root { --ink:#192238; --base:#fff; --soft:#f5f6fa; --rule:#d8dde8; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --green:#196b4b; --mint:#e8f7ef; --leaf:#a2d8bc }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#f0f2fb; --base:#20232e; --soft:#292e3b; --rule:#454c5e; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --green:#8be0b3; --mint:#203f35; --leaf:#417b63 }
+    }
+    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  </style>
+  <defs>
+    <g id="pad" fill="none" stroke-width="2"><path d="M9 6h10q5 0 6 6l2 9q-1 5-5 2l-4-4h-8l-4 4q-4 3-5-2l2-9q1-6 6-6zM6 13h6M9 10v6M18 14h.1M21 11h.1"/></g>
+    <g id="check" fill="none" stroke-width="2"><path d="M14 2L25 6V13Q24 22 14 26Q4 22 3 13V6ZM9 14l3 3 7-7"/></g>
+    <g id="door" fill="none" stroke-width="2"><path d="M2 25h24M5 25V3h17v22M6 4l12 3v18M14 16h.1"/></g>
+  </defs>
+  <rect x=".5" y=".5" width="479" height="299" rx="14" fill="var(--base)"/>
+  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="43" y="16" width="394" height="60" rx="9" fill="var(--mint)" stroke="var(--leaf)"/>
+    <use href="#pad" transform="translate(69 31) scale(1.071)" stroke="var(--green)"/>
+    <text x="265" y="40" fill="var(--green)" font-size="17" font-weight="700">客户端 A 按下 F</text>
+    <text x="265" y="63" fill="var(--green)" font-size="16">自己的 PlayerController</text>
+    <rect x="43" y="120" width="394" height="60" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
+    <use href="#check" transform="translate(69 135) scale(1.071)" stroke="var(--blue)"/>
+    <text x="265" y="144" fill="var(--blue)" font-size="17" font-weight="700">服务器校验距离和权限</text>
+    <text x="265" y="167" fill="var(--blue)" font-size="16">通过后设置 bIsOpen = true</text>
+    <rect x="43" y="224" width="394" height="60" rx="9" fill="var(--soft)" stroke="var(--rule)"/>
+    <use href="#door" transform="translate(69 239) scale(1.071)" stroke="var(--ink)"/>
+    <text x="265" y="248" fill="var(--ink)" font-size="17" font-weight="700">相关客户端 A、B</text>
+    <text x="265" y="271" fill="var(--ink)" font-size="16">OnRep_IsOpen 播放开门动画</text>
+    <path d="M84 82V114m-5-6 5 6 5-6" fill="none" stroke="var(--green)" stroke-width="2"/>
+    <text x="265" y="104" fill="var(--green)" font-size="16">Server RPC 传入门的引用</text>
+    <path d="M84 186V218m-5-6 5 6 5-6" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <text x="265" y="208" fill="var(--blue)" font-size="16">复制门的 bIsOpen 属性</text>
+  </g>
+</svg>

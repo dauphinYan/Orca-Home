@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="355" viewBox="0 0 480 284" role="img" aria-labelledby="title desc">
+  <title id="title">丢包后重传可靠 Bunch</title>
+  <desc id="desc">Packet 41 同时携带可靠和不可靠数据，途中丢失。收到后续包的确认信息后，发送端将原可靠 Bunch 放入新包重发。</desc>
+  <style>
+    :root { --ink:#192238; --sub:#50596d; --base:#fff; --soft:#f5f6fa; --rule:#d8dde8; --line:#8894ab; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --red:#b33b36 }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#f0f2fb; --sub:#bbc4d6; --base:#20232e; --soft:#292e3b; --rule:#454c5e; --line:#8e9bb5; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --red:#ff998f }
+    }
+    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  </style>
+  <rect x=".5" y=".5" width="479" height="283" rx="14" fill="var(--base)"/>
+  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="62" y="33" fill="var(--ink)" font-size="18" font-weight="700">发送端</text>
+    <text x="418" y="33" fill="var(--ink)" font-size="18" font-weight="700">接收端</text>
+    <path d="M62 49V263M418 49V263" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="240" y="36" fill="var(--sub)" font-size="16" font-weight="700">Packet 41</text>
+    <rect x="88" y="48" width="150" height="32" rx="6" fill="var(--sky)" stroke="var(--lav)"/>
+    <text x="163" y="70" fill="var(--blue)" font-size="16" font-weight="700">可靠 Bunch 7</text>
+    <rect x="242" y="48" width="150" height="32" rx="6" fill="var(--soft)" stroke="var(--rule)"/>
+    <text x="317" y="70" fill="var(--sub)" font-size="16">不可靠 Bunch</text>
+    <path d="M62 94H228" fill="none" stroke="var(--red)" stroke-width="2"/>
+    <path d="M234 88l12 12m0-12-12 12" fill="none" stroke="var(--red)" stroke-width="2.4"/>
+    <text x="260" y="100" fill="var(--red)" font-size="16" font-weight="700" text-anchor="start">丢包</text>
+    <text x="240" y="131" fill="var(--sub)" font-size="16">Packet 42 正常送达</text>
+    <path d="M62 143H418l-7-5m7 5-7 5" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="240" y="178" fill="var(--sub)" font-size="16">确认信息显示 41 缺失</text>
+    <path d="M418 190H62l7-5m-7 5 7 5" fill="none" stroke="var(--line)" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M69 185l-7 5 7 5" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <rect x="93" y="208" width="294" height="32" rx="6" fill="var(--sky)" stroke="var(--lav)"/>
+    <text x="240" y="230" fill="var(--blue)" font-size="17" font-weight="700">Packet 43 重传可靠 Bunch 7</text>
+    <path d="M62 253H418l-7-5m7 5-7 5" fill="none" stroke="var(--blue)" stroke-width="2"/>
+  </g>
+</svg>

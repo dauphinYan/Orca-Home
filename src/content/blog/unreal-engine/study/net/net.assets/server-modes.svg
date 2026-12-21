@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 480 248" role="img" aria-labelledby="title desc">
+  <title id="title">Dedicated Server 与 Listen Server</title>
+  <desc id="desc">独立服务器没有本地玩家，A 和 B 都通过网络连接。监听服务器由玩家 A 托管，只有 B 需要远程连接。</desc>
+  <style>
+    :root { --ink:#192238; --base:#fff; --rule:#d8dde8; --line:#8894ab; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --green:#196b4b }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#f0f2fb; --base:#20232e; --rule:#454c5e; --line:#8e9bb5; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --green:#8be0b3 }
+    }
+    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  </style>
+  <defs>
+    <g id="rack" fill="none" stroke-width="2"><rect x="1" y="2" width="26" height="10" rx="2"/><rect x="1" y="16" width="26" height="10" rx="2"/><path d="M6 7h.1M6 21h.1M18 7h4M18 21h4"/></g>
+    <g id="pc" fill="none" stroke-width="2"><rect x="1" y="3" width="26" height="17" rx="2"/><path d="M14 20v5M7 25h14"/></g>
+  </defs>
+  <rect x=".5" y=".5" width="479" height="247" rx="14" fill="var(--base)"/>
+  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 20V228" fill="none" stroke="var(--rule)" stroke-width="1"/>
+    <text x="122" y="36" fill="var(--ink)" font-size="19" font-weight="700">Dedicated Server</text>
+    <rect x="26" y="54" width="192" height="76" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
+    <text x="358" y="36" fill="var(--ink)" font-size="19" font-weight="700">Listen Server</text>
+    <rect x="262" y="54" width="192" height="76" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
+    <use href="#rack" transform="translate(108 63) scale(1)" stroke="var(--blue)"/>
+    <text x="122" y="116" fill="var(--blue)" font-size="16" font-weight="700">独立进程 · 无本地玩家</text>
+    <use href="#rack" transform="translate(320 63) scale(1)" stroke="var(--blue)"/>
+    <text x="358" y="83" fill="var(--blue)" font-size="18" font-weight="700">+</text>
+    <use href="#pc" transform="translate(368 63) scale(1)" stroke="var(--blue)"/>
+    <text x="358" y="116" fill="var(--blue)" font-size="17" font-weight="700">主机 · 玩家 A</text>
+    <path d="M122 130v20M71 173v-17q0-6 6-6h90q6 0 6 6v17M358 130v43" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+    <use href="#pc" transform="translate(56 175) scale(1.071)" stroke="var(--green)"/>
+    <text x="71" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 A</text>
+    <use href="#pc" transform="translate(158 175) scale(1.071)" stroke="var(--green)"/>
+    <text x="173" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 B</text>
+    <use href="#pc" transform="translate(343 175) scale(1.071)" stroke="var(--green)"/>
+    <text x="358" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 B</text>
+  </g>
+</svg>
