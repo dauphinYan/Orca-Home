@@ -117,7 +117,7 @@ Dedicated Server 的特点是运行在远程机房或云端的独立进程，它
 
 - COND_OwnerOnly：只同步给拥有该 Actor 所有权（Owner 链条指向自己）的客户端。如背包物品、金币数量。
 - COND_SkipOwner：同步给除了拥有者以外的所有其他相关客户端。用于本地已经通过输入或预测处理过、不需要服务器回传覆盖的数据。
-- COND_InitialOnly：仅初始同步一次，常用于生成后基本不变的静态配置数据，如角色外观 ID、阵营 ID。
+- COND_InitialOnly：每个客户端的 ActorChannel 首次同步时发送当前服务端值。常用于生成后基本不变的静态配置数据，如角色外观 ID、阵营 ID。
 - COND_SimulatedOnly：只同步给 LocalRole == ROLE_SimulatedProxy 的客户端。常用于给旁观者做平滑插值或表现模拟的数据。
 - COND_Custom：自定义条件。配合重写 PreReplication() 函数和 DOREPLIFETIME_ACTIVE_OVERRIDE 宏。
 
