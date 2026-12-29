@@ -1,6 +1,6 @@
 # 页面中英文切换
 
-导航栏使用通用组件 `src/components/site/LanguageSwitch.astro`。组件通过 `src/i18n/translations.ts` 中的 `getPageTranslations(Astro.url.pathname)` 查找翻译配置：有匹配配置时渲染切换按钮，无配置时不渲染按钮。现有主页、文章布局、文章总览页与源码解读专区均已接入；独立专题页（如 `/project/lockknock/`）未配置翻译时不显示按钮。
+导航栏使用通用组件 `src/components/site/LanguageSwitch.astro`。组件通过 `src/i18n/translations.ts` 中的 `getPageTranslations(Astro.url.pathname)` 查找翻译配置：有匹配配置时渲染切换按钮，无配置时不渲染按钮。现有主页、文章布局、文章总览页与源码解读专区均已接入；未配置翻译的独立专题页（如 `/project/example/`）不显示按钮。
 
 在 `src/i18n/pages/` 新建 `.ts` 文件即可通过 `import.meta.glob` 自动注册，无需修改组件或注册表。例如：
 
@@ -8,11 +8,11 @@
 import type { PageTranslationConfig } from '../translations';
 
 export default {
-  path: '/project/lockknock/',
+  path: '/project/example/',
   scope: 'page',
   messages: {
     '游戏介绍': 'About the Game',
-    '洛克的迷宫': "Lock's Labyrinth",
+    '示例项目': 'Example Project',
   },
 } satisfies PageTranslationConfig;
 ```

@@ -1,7 +1,6 @@
 import lockCover from '@/assets/projects/lock-knock/cover-horizontal.webp?url';
 import seerCover from '@/assets/projects/seer-assistant/seer-assistant-screenshot.webp?url';
 import swordCover from '@/assets/projects/sword-world/screenshot-swordworld.avif?url';
-import { routes } from '@/config/routes';
 import type { Project } from './types';
 
 export const projects: readonly Project[] = [
@@ -20,8 +19,11 @@ export const projects: readonly Project[] = [
     tags: ['Unreal Engine', '探索', '迷宫', '角色扮演'],
     description: '探索克苏鲁风格的诡异迷宫，躲避恶灵与怪物的追杀。',
     image: lockCover,
-    href: routes.lockKnock,
+    href: null,
     status: null,
+    links: [
+      { label: '观看宣传片', href: 'https://www.bilibili.com/video/BV1SwGN68EPs', password: null },
+    ],
   },
   {
     title: '赛尔号记牌器',
@@ -37,13 +39,3 @@ export const projects: readonly Project[] = [
     ],
   },
 ];
-
-export function getProject(key: string): Project {
-  const project = projects.find(item => item.key === key);
-
-  if (!project) {
-    throw new Error(`Unknown project key: ${key}`);
-  }
-
-  return project;
-}

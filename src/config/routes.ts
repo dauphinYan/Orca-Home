@@ -2,7 +2,6 @@ export const routes = {
   home: '/',
   articles: '/article/',
   sourceReading: '/article/unreal-engine/source-reading/',
-  lockKnock: '/project/lockknock/',
 } as const;
 
 export function blogPostPath(id: string): string {

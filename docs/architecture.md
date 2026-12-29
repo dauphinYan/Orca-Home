@@ -33,11 +33,9 @@ src/
   data/
     types.ts                 # 领域数据类型定义
     profile.ts               # 个人资料与联系方式列表
-    projects.ts              # 作品列表与 getProject() 查询
+    projects.ts              # 作品列表
     skills.ts                # 首页技能图标配置
     blog-placeholders.ts     # 首页文章占位卡片
-    project-pages/
-      lock-knock.ts          # 《洛克的迷宫》专题页资源与视频配置
   lib/
     git/
       file-history.ts        # 按 pathspec 缓存 Git 最近提交时间
@@ -68,8 +66,6 @@ src/
       index.astro            # 文章总览页
       unreal-engine/source-reading/index.astro  # 虚幻引擎源码解读专区
       blog/[...slug].astro   # 文章详情页
-    project/
-      lockknock.astro        # 《洛克的迷宫》独立专题页
   scripts/
     shared/                  # frame-scheduler.ts, media-preferences.ts
     language/                # LanguageSwitch, PageTranslator, language-preference
@@ -78,7 +74,7 @@ src/
       outline/               # ArticleOutline, OutlineDrawer, outline-tree
     source-reading/          # SourceReadingFilter
     home/                    # SectionScrollSpy
-    project/                 # ProjectDialogs, ProjectGallery
+    project/                 # ProjectDialogs
     motion/                  # MotionReveal
   styles/                    # 全局主题 Token 与页面样式表
   content/blog/              # 本地 Markdown 博客源与发布模板
@@ -95,7 +91,7 @@ scripts/
 
 - **新增标准页面**：在 `src/pages/` 新建 `.astro` 页面，使用 `BaseLayout.astro`；若需独立 `<head>`（如专题页自定义主题色），使用 `DocumentHead.astro`。页面专属 CSS 在布局导入之后引入，确保覆盖 `global.css`。
 - **新增首页区块**：在 `src/components/home/` 新建组件并复用 `SectionHeading.astro`，在 `src/pages/index.astro` 中按顺序组装；若需纳入顶部导航高亮，在 `src/config/navigation.ts` 添加导航项，并在对应区块根节点设置相同的 `id`。
-- **新增项目与专题页**：在 `src/data/projects.ts` 添加项目条目；有独立页面时在 `src/config/routes.ts` 注册路由，在 `src/data/project-pages/` 放置页面资源与配置，并在 `src/pages/project/` 新建路由页面（通过 `getProject()` 读取基础信息）。无独立页面时自动复用 `ProjectDialog.astro`。
+- **新增项目与专题页**：在 `src/data/projects.ts` 添加项目条目；无独立页面时设置 `href: null`，自动复用 `ProjectDialog.astro`（可通过 `links` 配置外部链接）。若有独立页面，可在 `src/config/routes.ts` 注册路由并在 `src/pages/project/` 新建路由页面。
 - **新增客户端交互功能**：在 `src/scripts/<feature>/` 新建类并提供 `static mount()`，在需要响应语言切换时订阅 `onLanguageChange()`，在对应组件或布局的 `<script>` 中调用 `mount()`。
 - **新增翻译配置**：在 `src/i18n/pages/` 新建 `.ts` 文件导出 `PageTranslationConfig`（无需手动注册）。单页配置使用默认 `scope: 'page'`，整块路由前缀共享配置使用 `scope: 'section'`。
 - **新增图片处理规则**：在 `scripts/images/image-rules.mjs` 的 `imageRules` 数组中按匹配优先级插入规则对象（包含 `name`、`match`、`extension`、`label`、`encode`），无需修改编排脚本。

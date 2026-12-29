@@ -8,17 +8,6 @@ const destinationOverrides = new Map([
 
 const imageRules = [
   {
-    name: 'lock-knock-gallery',
-    match: rel => rel.startsWith('src/assets/projects/lock-knock/lock-knock-screenshot-'),
-    extension: '.avif',
-    label: 'AVIF',
-    encode: (image, rel) => {
-      const quality = rel.endsWith('-3.png') ? 78 : 70;
-
-      return image.avif({ quality, effort: 8, chromaSubsampling: '4:4:4' }).toBuffer();
-    },
-  },
-  {
     name: 'design-reference',
     match: rel => rel === 'public/reference.png',
     extension: '.webp',
