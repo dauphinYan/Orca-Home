@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="316" viewBox="0 0 780 316" role="img" aria-labelledby="title desc">
+  <title id="title">虚幻引擎追踪式标记-清除可达性示意图</title>
+  <desc id="desc">GC 从根集合出发，保留可达的活动对象 A 和 B；即使对象 C 与对象 D 之间存在相互强引用，只要无法从 Root Set 触达，整个孤岛仍会被判定为不可达并一并回收。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --red: #d6404c;
+      --red-text: #b42a36;
+      --red-bg: #fdf1f2;
+      --island-bg: #fff8f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --red: #eb6670;
+        --red-text: #f5a3a9;
+        --red-bg: #29161c;
+        --island-bg: #1b131b;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 6px;
+      stroke-linejoin: round;
+    }
+    .island-halo {
+      paint-order: stroke;
+      stroke: var(--island-bg);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+  </style>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--cobalt)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--red)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Blueprint Panel -->
+  <rect x="0.5" y="0.5" width="779" height="315" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="239" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 01 · REACHABILITY GRAPH</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">MARK &amp; SWEEP</text>
+
+  <!-- Corner Micro Ticks -->
+  <path d="M 10 52 V 46 H 16 M 770 52 V 46 H 764" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+
+  <!-- Root Set Node -->
+  <g transform="translate(24, 68)">
+    <rect width="194" height="128" rx="2" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+    <rect width="3.5" height="128" fill="var(--cobalt)"/>
+    <rect x="14" y="13" width="60" height="18" rx="2" fill="var(--cobalt-bg)"/>
+    <text x="44" y="25.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="var(--cobalt)">ROOT SET</text>
+    <text x="14" y="51" font-size="13.5" font-weight="800" fill="var(--ink-strong)">GC 根集合</text>
+    <line x1="14" y1="62" x2="180" y2="62" stroke="var(--line)"/>
+    <text x="14" y="80" font-size="11" font-weight="600" fill="var(--ink-sub)">· GEngine</text>
+    <text x="14" y="97" font-size="11" font-weight="600" fill="var(--ink-sub)">· GameInstance / World</text>
+    <text x="14" y="114" font-size="11" font-weight="600" fill="var(--ink-sub)">· AddToRoot()</text>
+  </g>
+
+  <!-- Reachable Connector: Root -> A -->
+  <circle cx="218" cy="96" r="3.2" fill="var(--green)"/>
+  <line x1="221" y1="96" x2="275" y2="96" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="247" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="var(--green-text)" class="halo">可达</text>
+
+  <!-- Active Object A -->
+  <g transform="translate(279, 68)">
+    <rect width="128" height="54" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="54" fill="var(--green)"/>
+    <text x="14" y="22" font-size="9.5" font-weight="800" letter-spacing="0.05em" fill="var(--green-text)">REACHABLE</text>
+    <text x="14" y="40" font-size="13" font-weight="800" fill="var(--ink-strong)">活动对象 A</text>
+  </g>
+
+  <!-- Reachable Connector: A -> B -->
+  <circle cx="343" cy="122" r="3.2" fill="var(--green)"/>
+  <line x1="343" y1="125" x2="343" y2="147" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="354" y="139" font-size="10" font-weight="700" fill="var(--green-text)" class="halo">强引用</text>
+
+  <!-- Active Object B -->
+  <g transform="translate(279, 151)">
+    <rect width="128" height="54" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="54" fill="var(--green)"/>
+    <text x="14" y="22" font-size="9.5" font-weight="800" letter-spacing="0.05em" fill="var(--green-text)">REACHABLE</text>
+    <text x="14" y="40" font-size="13" font-weight="800" fill="var(--ink-strong)">活动对象 B</text>
+  </g>
+
+  <!-- Retain Status Pill -->
+  <g transform="translate(279, 214)">
+    <rect width="128" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+    <text x="64" y="14.5" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="0.04em" fill="var(--green-text)">✓ 标记保留</text>
+  </g>
+
+  <!-- Unreachable Dashed Path: Root -> Island (routed cleanly below B and status pill) -->
+  <path d="M 121 196 V 256 H 436 V 156 H 458" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle cx="121" cy="196" r="3" fill="var(--red)"/>
+  <!-- Cross mark at end of unreachable path -->
+  <g transform="translate(454, 156)" stroke="var(--red)" stroke-width="2" stroke-linecap="round">
+    <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5"/>
+    <line x1="4.5" y1="-4.5" x2="-4.5" y2="4.5"/>
+  </g>
+  <rect x="160" y="245" width="72" height="22" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="0.9"/>
+  <text x="196" y="259.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--red-text)">× 不可达</text>
+
+  <!-- Unreachable Strong-Ref Island -->
+  <g transform="translate(466, 68)">
+    <rect width="290" height="168" rx="2" fill="var(--island-bg)" stroke="var(--red)" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <text x="16" y="26" font-size="11.5" font-weight="800" fill="var(--red-text)">强引用孤岛</text>
+
+    <!-- Object C -->
+    <g transform="translate(18, 60)">
+      <rect width="98" height="60" rx="2" fill="var(--surface)" stroke="var(--red)" stroke-width="1.2"/>
+      <rect width="3.5" height="60" fill="var(--red)"/>
+      <text x="12" y="23" font-size="9" font-weight="800" letter-spacing="0.04em" fill="var(--red-text)">UNREACHABLE</text>
+      <text x="12" y="44" font-size="13" font-weight="800" fill="var(--ink-strong)">对象 C</text>
+    </g>
+
+    <!-- Mutual Strong Ref Arrows -->
+    <line x1="120" y1="84" x2="170" y2="84" stroke="var(--red)" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+    <line x1="170" y1="97" x2="120" y2="97" stroke="var(--red)" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+    <text x="145" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--red-text)" class="island-halo">相互强引用</text>
+
+    <!-- Object D -->
+    <g transform="translate(174, 60)">
+      <rect width="98" height="60" rx="2" fill="var(--surface)" stroke="var(--red)" stroke-width="1.2"/>
+      <rect width="3.5" height="60" fill="var(--red)"/>
+      <text x="12" y="23" font-size="9" font-weight="800" letter-spacing="0.04em" fill="var(--red-text)">UNREACHABLE</text>
+      <text x="12" y="44" font-size="13" font-weight="800" fill="var(--ink-strong)">对象 D</text>
+    </g>
+  </g>
+
+  <!-- Reclaim Status Pill -->
+  <g transform="translate(466, 245)">
+    <rect width="290" height="22" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="0.9"/>
+    <text x="145" y="14.5" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="0.04em" fill="var(--red-text)">× 清除阶段一并回收 (SWEEP)</text>
+  </g>
+
+  <!-- Footer Legend Strip -->
+  <rect x="1" y="280.5" width="778" height="34.5" fill="var(--surface-soft)"/>
+  <line x1="1" y1="280.5" x2="779" y2="280.5" stroke="var(--rule)"/>
+  <g font-size="10.5" font-weight="600" fill="var(--ink-sub)">
+    <line x1="24" y1="298" x2="46" y2="298" stroke="var(--green)" stroke-width="2"/>
+    <text x="53" y="301.5">可达引用链路</text>
+    <line x1="146" y1="298" x2="168" y2="298" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="175" y="301.5">不可达判定</text>
+  </g>
+</svg>

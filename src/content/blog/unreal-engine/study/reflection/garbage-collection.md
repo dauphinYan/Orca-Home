@@ -50,22 +50,7 @@ draft: false
 
 虚幻引擎以 **追踪式 Mark-and-Sweep** 为核心构建了整套对象生命周期管理体系。
 
-```mermaid
-flowchart TD
-    Root["GC 根集合 (Root Set)<br/>例如: GEngine, GameInstance, World, AddToRoot"]
-    
-    Root --> Obj1["活动对象 A"]
-    Obj1 --> Obj2["活动对象 B"]
-    
-    subgraph Island["无法从 Root 触达的强引用孤岛"]
-        ObjC["对象 C"] <-->|"相互强引用"| ObjD["对象 D"]
-    end
-    
-    Root -.->|"不可达"| Island
-    
-    style Island fill:#fff0f0,stroke:#f66,stroke-dasharray: 5 5
-    style Root fill:#e8f4fc,stroke:#39f
-```
+![虚幻引擎追踪式标记-清除可达性示意图：Root Set 可达活动对象 A、B 保留，相互强引用但不可达的孤岛对象 C、D 一并回收](./garbage-collection.assets/mark-sweep-reachability.svg)
 
 每一轮 GC 当中，引擎都会从根集合出发，对于不可达的部分，就会当作垃圾进行回收。 
 
@@ -169,7 +154,7 @@ public:
 1. FGCObject 在构造函数中会自动将自身指针注册进全局链表 FGCObject::GGCObjectList。
 2. 在 GC 的 Mark 阶段，引擎会自动轮询遍历这批原生对象，调用它们的 AddReferencedObjects，从而将原生类中的 UObject* 纳入可达性图谱！
 
-![img](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(45%2C%2045%2C%2043)%22%20viewBox%3D%220%200%20340%20285%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22330%22%20height%3D%22275%22%20rx%3D%2212%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.055%22%20stroke%3D%22%2394a3b8%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2227%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22currentColor%22%3EUE%20GC%20%E5%8F%AF%E8%BE%BE%E6%80%A7%E5%88%86%E6%9E%90%3C%2Ftext%3E%3Crect%20x%3D%2220%22%20y%3D%2244%22%20width%3D%22139%22%20height%3D%2262%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%233b82f6%22%2F%3E%3Ctext%20x%3D%2289.5%22%20y%3D%2262%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-weight%3D%22700%22%3EGUObjectArray%3C%2Ftext%3E%3Ctext%20x%3D%2289.5%22%20y%3D%2280%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E6%89%80%E6%9C%89%E5%B7%B2%E6%B3%A8%E5%86%8C%20UObject%3C%2Ftext%3E%3Ctext%20x%3D%2289.5%22%20y%3D%2294%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E5%AE%9E%E4%BE%8B%E7%9A%84%E5%AF%B9%E8%B1%A1%E7%B4%A2%E5%BC%95%E8%A1%A8%3C%2Ftext%3E%3Crect%20x%3D%22181%22%20y%3D%2244%22%20width%3D%22139%22%20height%3D%2262%22%20rx%3D%228%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%22250.5%22%20y%3D%2262%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-weight%3D%22700%22%3EGGCObjectList%3C%2Ftext%3E%3Ctext%20x%3D%22250.5%22%20y%3D%2280%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EFGCObject%20%E6%B3%A8%E5%86%8C%E5%AF%B9%E8%B1%A1%3C%2Ftext%3E%3Ctext%20x%3D%22250.5%22%20y%3D%2294%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E5%8E%9F%E7%94%9F%20C%2B%2B%20%E5%BC%95%E7%94%A8%E6%8F%90%E4%BE%9B%E8%80%85%3C%2Ftext%3E%3Cpath%20d%3D%22M89%20106%20V136%20H170%20V160%20M251%20106%20V136%20H170%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M165%20153%20L170%20160%20L175%20153%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22161%22%20width%3D%22216%22%20height%3D%2243%22%20rx%3D%228%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22178%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EGC%20%E5%BC%95%E7%94%A8%E6%94%B6%E9%9B%86%E4%B8%8E%E5%8F%AF%E8%BE%BE%E6%80%A7%E5%88%86%E6%9E%90%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22193%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E8%AF%86%E5%88%AB%E4%BB%8D%E7%84%B6%E5%8F%AF%E8%BE%BE%E7%9A%84%20UObject%3C%2Ftext%3E%3Cpath%20d%3D%22M170%20204%20V224%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M165%20218%20L170%20225%20L175%20218%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2277%22%20y%3D%22226%22%20width%3D%22186%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22242%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E4%BF%9D%E7%95%99%E5%8F%AF%E8%BE%BE%20UObject%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22256%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E5%9B%9E%E6%94%B6%E4%B8%8D%E5%8F%AF%E8%BE%BE%20UObject%3C%2Ftext%3E%3C%2Fsvg%3E)
+![UE GC 可达性分析的两个来源：GUObjectArray 与 GGCObjectList 共同参与引用收集与可达性分析](./garbage-collection.assets/gc-reference-sources.svg)
 
 注意区分前面提到的**全局对象表**。
 
@@ -177,25 +162,26 @@ public:
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant Engine as 游戏线程 / GC 调度器
-    participant Workers as 并发 GC 工作线程 (TaskGraph)
-    participant Pool as GUObjectArray 全局对象池
-    participant WeakTable as 全局弱引用表
-    
+    participant Workers as 并发工作线程<br/>(TaskGraph)
+    participant Pool as GUObjectArray<br/>全局对象池
+    participant WeakTable as 全局弱引用表<br/>(FWeakObjectPtr)
+
     Note over Engine,Workers: 1. 标记阶段 (Mark Phase)
     Engine->>Workers: 收集 Root Set，派发并发标记任务
-    Workers->>Workers: 沿 TokenStream 与 AddReferencedObjects 拓扑遍历
-    Workers->>Pool: 为所有被触达的对象打上 Reachable 标记
-    
+    Workers->>Workers: 沿 TokenStream / AddReferencedObjects 拓扑遍历
+    Workers->>Pool: 为触达对象标记 Reachable
+
     Note over Engine,WeakTable: 2. 弱引用置空 (Weak Reference Clearing)
-    Engine->>WeakTable: 扫描所有 FWeakObjectPtr
-    WeakTable->>WeakTable: 发现目标未打上 Reachable -> 自动将指针置 nullptr
-    
+    Engine->>WeakTable: 扫描 FWeakObjectPtr，校验可达标记
+    WeakTable->>WeakTable: 未标记 Reachable -> 自动置 nullptr
+
     Note over Engine,Pool: 3. 清除阶段 (Sweep Phase)
-    Engine->>Pool: 遍历 GUObjectArray
-    Pool->>Engine: 找到未打上 Reachable 的孤岛对象
-    Engine->>Engine: 执行两段式销毁 (BeginDestroy -> FinishDestroy)
-    Engine->>Pool: 回收 FUObjectItem 槽位，释放内存
+    Engine->>Pool: 遍历 GUObjectArray，定位不可达对象
+    Pool->>Engine: 返回未标记 Reachable 的对象
+    Engine->>Engine: 增量两段式销毁 (BeginDestroy -> FinishDestroy)
+    Engine-->>Pool: 回收 FUObjectItem 槽位并释放内存
 ```
 
 ### 1. 标记阶段
@@ -216,13 +202,13 @@ sequenceDiagram
 
 这是性能优化的一种手段，通过将存在紧密关系的 UObject 组织成一个整体，正常情况下，GC 需要沿着对象间的引用关系逐个检查；启用 Cluster 后，引擎可以将这组对象视作一个整体来处理。
 
-![img](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(45%2C%2045%2C%2043)%22%20viewBox%3D%220%200%20340%20205%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%22112%22%20y%3D%228%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23DCECFB%22%20stroke%3D%22%233479B7%22%2F%3E%3Ctext%20x%3D%22143%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3ERoot%3C%2Ftext%3E%3Crect%20x%3D%2225%22%20y%3D%2279%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%2256%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3EA%3C%2Ftext%3E%3Crect%20x%3D%22112%22%20y%3D%2279%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%22143%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3EB%3C%2Ftext%3E%3Crect%20x%3D%22199%22%20y%3D%2279%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%22230%22%20y%3D%2299%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3EC%3C%2Ftext%3E%3Crect%20x%3D%2225%22%20y%3D%22158%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%2256%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3ED%3C%2Ftext%3E%3Crect%20x%3D%22112%22%20y%3D%22158%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%22143%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3EE%3C%2Ftext%3E%3Crect%20x%3D%22199%22%20y%3D%22158%22%20width%3D%2262%22%20height%3D%2231%22%20rx%3D%226%22%20fill%3D%22%23E8E9EC%22%20stroke%3D%22%239CA3AF%22%2F%3E%3Ctext%20x%3D%22230%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22%23252B35%22%3EF%3C%2Ftext%3E%3Cg%20stroke%3D%22%2364748B%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M143%2039%20V53%20H56%20V79%20M143%2053%20V79%20M143%2053%20H230%20V79%22%2F%3E%3Cpath%20d%3D%22M56%20110%20V158%20M143%20110%20V158%20M230%20110%20V158%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2364748B%22%3E%3Cpath%20d%3D%22M52%20152%20L56%20159%20L60%20152%22%2F%3E%3Cpath%20d%3D%22M139%20152%20L143%20159%20L147%20152%22%2F%3E%3Cpath%20d%3D%22M226%20152%20L230%20159%20L234%20152%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22277%22%20y%3D%22102%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E9%80%90%E4%B8%AA%E6%A3%80%E6%9F%A5%3C%2Ftext%3E%3Ctext%20x%3D%22277%22%20y%3D%22118%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E5%BC%95%E7%94%A8%E5%85%B3%E7%B3%BB%3C%2Ftext%3E%3C%2Fsvg%3E)
+![普通 GC 逐个检查对象引用关系：从 Root 出发依次遍历 A 至 F](./garbage-collection.assets/gc-cluster-standard.svg)
 
 普通 GC：从可达对象出发，遍历对象之间的引用关系。
 
 当对象规模达到几千甚至几万个时，引用遍历会产生明显开销。
 
-![img](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(45%2C%2045%2C%2043)%22%20viewBox%3D%220%200%20340%20212%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%2235%22%20y%3D%228%22%20width%3D%22270%22%20height%3D%22192%22%20rx%3D%2212%22%20fill%3D%22%23188567%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23188567%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%226%204%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%2220%22%20width%3D%22116%22%20height%3D%2235%22%20rx%3D%227%22%20fill%3D%22%23D4EFE5%22%20stroke%3D%22%23188567%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2242%22%20font-size%3D%2212%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20fill%3D%22%2314694F%22%3ECluster%20Root%3C%2Ftext%3E%3Cpath%20d%3D%22M170%2055%20V76%22%20stroke%3D%22%23188567%22%20stroke-width%3D%222%22%2F%3E%3Cg%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%238B97A5%22%3E%3Crect%20x%3D%2257%22%20y%3D%2287%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%22138%22%20y%3D%2287%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%22219%22%20y%3D%2287%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2257%22%20y%3D%22137%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%22138%22%20y%3D%22137%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%22219%22%20y%3D%22137%22%20width%3D%2263%22%20height%3D%2229%22%20rx%3D%225%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2288%22%20y%3D%22106%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22169%22%20y%3D%22106%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22106%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2288%22%20y%3D%22156%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3ED%3C%2Ftext%3E%3Ctext%20x%3D%22169%22%20y%3D%22156%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3EE%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22156%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22%23334155%22%3EF%3C%2Ftext%3E%3Cpath%20d%3D%22M88%20116%20V137%20M169%20116%20V137%20M250%20116%20V137%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22187%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22%23188567%22%3EGC%20%E5%B0%86%E8%BF%99%E7%BB%84%E5%AF%B9%E8%B1%A1%E4%BD%9C%E4%B8%BA%E4%B8%80%E4%B8%AA%E6%95%B4%E4%BD%93%E5%A4%84%E7%90%86%3C%2Ftext%3E%3C%2Fsvg%3E)
+![GC Cluster 将紧密关联对象作为整体处理：GC 仅对 Cluster Root 进行簇级引用检查](./garbage-collection.assets/gc-cluster-grouped.svg)
 
 Cluster GC：簇内部的稳定引用关系不必在每轮 GC 中重复逐个扫描。
 

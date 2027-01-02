@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="262" viewBox="0 0 780 262" role="img" aria-labelledby="title desc">
+  <title id="title">GC Cluster 将紧密关联对象作为整体处理</title>
+  <desc id="desc">启用 Cluster GC 后，Cluster Root 与 Obj A 至 Obj F 归为一个整体单元 FUObjectCluster，本图只需 1 次簇根检查。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #e8edf7;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --cluster-tint: #f4fcf8;
+      --slate: #8a9bb8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #18253d;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --cluster-tint: #10201d;
+        --slate: #5c7196;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+  </style>
+  <defs>
+    <pattern id="iso-grid" width="48" height="27.7" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 48 27.7 M 48 0 L 0 27.7" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--green)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Panel -->
+  <rect x="0.5" y="0.5" width="779" height="261" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="504" height="220" fill="url(#iso-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--green)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 05 · CLUSTER GC TRAVERSAL</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--green-text)">GROUPED SCAN</text>
+
+  <!-- Right Divider for Summary Column -->
+  <line x1="505.5" y1="41" x2="505.5" y2="261" stroke="var(--rule)"/>
+
+  <!-- Cluster Boundary Container (drawn FIRST so incoming arrow renders ON TOP) -->
+  <rect x="108" y="62" width="372" height="180" rx="2" fill="var(--cluster-tint)" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="354" y="53" width="116" height="18" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+  <text x="412" y="65.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--green-text)">FUObjectCluster</text>
+
+  <!-- Cluster Root (centered at x=294 inside 108..480) -->
+  <g transform="translate(226, 78)">
+    <rect width="136" height="34" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.3"/>
+    <rect width="3.5" height="34" fill="var(--green)"/>
+    <text x="70" y="21.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green-text)">Cluster Root</text>
+  </g>
+
+  <!-- Single External GC Entry Arrow (drawn AFTER container so fully visible) -->
+  <rect x="15" y="86" width="57" height="18" rx="2" fill="var(--bg)"/>
+  <text x="43.5" y="98.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.05em" fill="var(--green-text)">GC SCAN</text>
+  <circle cx="80" cy="95" r="3" fill="var(--green)"/>
+  <line x1="83" y1="95" x2="221" y2="95" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="153" y="73" width="28" height="15" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.8"/>
+  <text x="167" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="var(--green-text)">01</text>
+
+  <!-- Internal quiet lines (centered around x=294: 184, 294, 404) -->
+  <g stroke="var(--slate)" stroke-width="1.2" opacity="0.7" fill="none">
+    <path d="M 294 112 V 125 H 184 V 138"/>
+    <line x1="294" y1="112" x2="294" y2="138"/>
+    <path d="M 294 125 H 404 V 138"/>
+    <line x1="184" y1="172" x2="184" y2="192"/>
+    <line x1="294" y1="172" x2="294" y2="192"/>
+    <line x1="404" y1="172" x2="404" y2="192"/>
+  </g>
+
+  <!-- Clustered Member Nodes (centered around x=294) -->
+  <g text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-sub)">
+    <g transform="translate(142, 138)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj A</text>
+    </g>
+    <g transform="translate(252, 138)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj B</text>
+    </g>
+    <g transform="translate(362, 138)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj C</text>
+    </g>
+    <g transform="translate(142, 192)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj D</text>
+    </g>
+    <g transform="translate(252, 192)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj E</text>
+    </g>
+    <g transform="translate(362, 192)">
+      <rect width="84" height="34" rx="2" fill="var(--surface)" stroke="var(--line)" stroke-width="1.1"/>
+      <text x="42" y="21.5">Obj F</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Traversal Summary -->
+  <rect x="506" y="41" width="273" height="220" fill="var(--surface-soft)"/>
+  <g transform="translate(524, 65)">
+    <rect width="3" height="14" fill="var(--green)"/>
+    <text x="10" y="11" font-size="10.5" font-weight="800" letter-spacing="0.06em" fill="var(--green-text)">TRAVERSAL SUMMARY</text>
+
+    <line x1="0" y1="26" x2="235" y2="26" stroke="var(--line)"/>
+    <text x="0" y="48" font-size="10" font-weight="800" letter-spacing="0.04em" fill="var(--ink-muted)">检查单位</text>
+    <text x="86" y="48" font-size="11.5" font-weight="700" fill="var(--ink-strong)">FUObjectCluster</text>
+
+    <line x1="0" y1="64" x2="235" y2="64" stroke="var(--line)"/>
+    <text x="0" y="86" font-size="10" font-weight="800" letter-spacing="0.04em" fill="var(--ink-muted)">扫描方式</text>
+    <text x="86" y="86" font-size="11.5" font-weight="700" fill="var(--ink-strong)">簇级引用分析</text>
+
+    <line x1="0" y1="102" x2="235" y2="102" stroke="var(--line)"/>
+    <text x="0" y="124" font-size="10" font-weight="800" letter-spacing="0.04em" fill="var(--ink-muted)">本图步骤</text>
+    <text x="86" y="124" font-size="11.5" font-weight="800" fill="var(--green-text)">1 次检查</text>
+
+    <line x1="0" y1="140" x2="235" y2="140" stroke="var(--line)"/>
+    <!-- 1/6 Active Step Strip -->
+    <g transform="translate(0, 156)" font-size="9" font-weight="800" text-anchor="middle">
+      <rect x="0" y="0" width="35" height="18" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <text x="17.5" y="12.5" fill="var(--green-text)">01</text>
+      <rect x="40" y="0" width="35" height="18" rx="2" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <rect x="80" y="0" width="35" height="18" rx="2" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <rect x="120" y="0" width="35" height="18" rx="2" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <rect x="160" y="0" width="35" height="18" rx="2" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <rect x="200" y="0" width="35" height="18" rx="2" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 2"/>
+    </g>
+  </g>
+</svg>

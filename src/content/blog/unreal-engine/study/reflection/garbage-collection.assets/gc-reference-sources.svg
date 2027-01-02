@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="316" viewBox="0 0 780 316" role="img" aria-labelledby="title desc">
+  <title id="title">UE GC 可达性分析的两个来源</title>
+  <desc id="desc">GC 在分析可达性时，会结合全局对象索引表 GUObjectArray 和原生 C++ 对象链表 FGCObject::GGCObjectList，共同完成引用收集并保留可达对象、回收不可达对象。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --connector: #7d96c6;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --amber: #d99600;
+      --amber-text: #8c5e00;
+      --amber-bg: #fdf5de;
+      --teal: #0e95a3;
+      --teal-text: #096d78;
+      --teal-bg: #ebf9fa;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --red: #d6404c;
+      --red-text: #b42a36;
+      --red-bg: #fdf1f2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --connector: #6b88bd;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --amber: #eab336;
+        --amber-text: #f3d284;
+        --amber-bg: #2b2312;
+        --teal: #2ec7d6;
+        --teal-text: #8ae5ee;
+        --teal-bg: #11282e;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --red: #eb6670;
+        --red-text: #f5a3a9;
+        --red-bg: #29161c;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 6px;
+      stroke-linejoin: round;
+    }
+  </style>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--teal)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--red)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Panel -->
+  <rect x="0.5" y="0.5" width="779" height="315" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="274" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 02 · REACHABILITY SOURCES</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">UOBJECT + NATIVE C++</text>
+
+  <!-- Source 01: GUObjectArray -->
+  <g transform="translate(38, 60)">
+    <rect width="332" height="76" rx="2" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+    <rect width="3.5" height="76" fill="var(--cobalt)"/>
+    <circle cx="25" cy="19.5" r="9.5" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="1"/>
+    <text x="25" y="23" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--cobalt)">01</text>
+    <text x="43" y="24.5" font-size="14" font-weight="800" fill="var(--ink-strong)">GUObjectArray</text>
+    <rect x="232" y="10.5" width="84" height="18" rx="2" fill="var(--cobalt-bg)"/>
+    <text x="274" y="23" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.03em" fill="var(--cobalt)">UPROPERTY()</text>
+    <line x1="15" y1="38.5" x2="316" y2="38.5" stroke="var(--line)"/>
+    <text x="15" y="60.5" font-size="11" font-weight="500" fill="var(--ink-sub)">所有已注册 UObject 实例的全局对象索引表</text>
+  </g>
+
+  <!-- Source 02: GGCObjectList -->
+  <g transform="translate(410, 60)">
+    <rect width="332" height="76" rx="2" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.2"/>
+    <rect width="3.5" height="76" fill="var(--amber)"/>
+    <circle cx="25" cy="19.5" r="9.5" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+    <text x="25" y="23" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--amber-text)">02</text>
+    <text x="43" y="24.5" font-size="14" font-weight="800" fill="var(--ink-strong)">GGCObjectList</text>
+    <rect x="242" y="10.5" width="74" height="18" rx="2" fill="var(--amber-bg)"/>
+    <text x="279" y="23" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.03em" fill="var(--amber-text)">FGCObject</text>
+    <line x1="15" y1="38.5" x2="316" y2="38.5" stroke="var(--line)"/>
+    <text x="15" y="60.5" font-size="11" font-weight="500" fill="var(--ink-sub)">注册原生引用提供者，回调 AddReferencedObjects</text>
+  </g>
+
+  <!-- Merge Connectors into Stage 03 -->
+  <path d="M 204 136 V 158 H 390 V 176" fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+  <path d="M 576 136 V 158 H 390" fill="none" stroke="var(--teal)" stroke-width="1.7"/>
+  <circle cx="204" cy="136" r="3" fill="var(--cobalt)"/>
+  <circle cx="576" cy="136" r="3" fill="var(--amber)"/>
+  <circle cx="390" cy="158" r="2.5" fill="var(--teal)"/>
+
+  <!-- Stage 03: GC Reference Collection -->
+  <g transform="translate(130, 180)">
+    <rect width="520" height="54" rx="2" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="1.3"/>
+    <rect width="3.5" height="54" fill="var(--teal)"/>
+    <circle cx="26" cy="27" r="9.5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1"/>
+    <text x="26" y="30.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--teal-text)">03</text>
+    <text x="46" y="23" font-size="13.5" font-weight="800" fill="var(--ink-strong)">GC 引用收集与可达性分析</text>
+    <text x="46" y="42" font-size="11" font-weight="500" fill="var(--teal-text)">结合反射属性与原生引用，识别所有从根集合仍可触达的 UObject</text>
+  </g>
+
+  <!-- Split Connectors to Outcome Cards -->
+  <line x1="390" y1="234" x2="390" y2="246" stroke="var(--teal)" stroke-width="1.6"/>
+  <path d="M 390 246 H 204 V 257" fill="none" stroke="var(--green)" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 390 246 H 576 V 257" fill="none" stroke="var(--red)" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <circle cx="390" cy="234" r="2.8" fill="var(--teal)"/>
+  <circle cx="390" cy="246" r="2.4" fill="var(--teal)"/>
+
+  <!-- Outcome A: Retain -->
+  <g transform="translate(64, 261)">
+    <rect width="280" height="34" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.1"/>
+    <rect width="3" height="34" fill="var(--green)"/>
+    <text x="16" y="21.5" font-size="11.5" font-weight="800" fill="var(--green-text)">✓ 保留可达 UObject</text>
+    <text x="266" y="20.5" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--green-text)">REACHABLE</text>
+  </g>
+
+  <!-- Outcome B: Reclaim -->
+  <g transform="translate(436, 261)">
+    <rect width="280" height="34" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1.1"/>
+    <rect width="3" height="34" fill="var(--red)"/>
+    <text x="16" y="21.5" font-size="11.5" font-weight="800" fill="var(--red-text)">× 回收不可达 UObject</text>
+    <text x="266" y="20.5" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--red-text)">UNREACHABLE</text>
+  </g>
+</svg>
