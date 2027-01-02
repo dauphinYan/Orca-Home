@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="478" viewBox="0 0 780 478" role="img" aria-labelledby="title desc">
+  <title id="title">UE 条件属性同步范围与时机对比</title>
+  <desc id="desc">在玩家 A 控制 Pawn 的场景下（Server 为 Authority，客户端 A 为 Owner/AutonomousProxy，客户端 B 为 SimulatedProxy），对比默认 DOREPLIFETIME 与 COND_OwnerOnly、COND_SkipOwner、COND_SimulatedOnly、COND_InitialOnly、COND_Custom 的同步目标与同步时机。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --red: #d6404c;
+      --red-text: #b42a36;
+      --red-bg: #fdf1f2;
+      --amber: #d99600;
+      --amber-text: #8c5e00;
+      --amber-bg: #fdf5de;
+      --teal: #0e95a3;
+      --teal-text: #096d78;
+      --teal-bg: #ebf9fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --red: #eb6670;
+        --red-text: #f5a3a9;
+        --red-bg: #29161c;
+        --amber: #eab336;
+        --amber-text: #f3d284;
+        --amber-bg: #2b2312;
+        --teal: #2ec7d6;
+        --teal-text: #8ae5ee;
+        --teal-bg: #11282e;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+  </style>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Panel -->
+  <rect x="0.5" y="0.5" width="779" height="477" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="384" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 04 · REPLICATION CONDITIONS</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">DOREPLIFETIME_CONDITION</text>
+
+  <!-- Corner Micro Ticks -->
+  <path d="M 10 52 V 46 H 16 M 770 52 V 46 H 764" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+
+  <!-- Scenario Context Bar (matches FIG 02) -->
+  <g transform="translate(18, 53)">
+    <rect width="744" height="26" rx="2" fill="var(--surface)" stroke="var(--rule)" stroke-width="1"/>
+    <rect width="3.5" height="26" fill="var(--cobalt)"/>
+    <text x="14" y="17" font-size="10.5" font-weight="700" fill="var(--ink-strong)">示例（玩家 A 的 Pawn）</text>
+    <text x="194" y="17" font-size="10.5" font-weight="600" fill="var(--ink-sub)">Server: Authority</text>
+    <text x="322" y="17" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-muted)">→</text>
+    <text x="344" y="17" font-size="10.5" font-weight="600" fill="var(--green-text)">客户端 A: Owner / AutonomousProxy</text>
+    <text x="572" y="17" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-muted)">·</text>
+    <text x="730" y="17" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--teal-text)">客户端 B: SimulatedProxy</text>
+  </g>
+
+  <!-- Main Matrix Table Container -->
+  <g transform="translate(18, 91)">
+    <!-- Table Surface -->
+    <rect width="744" height="320" rx="2" fill="var(--surface)" stroke="var(--border)" stroke-width="1.1"/>
+    <!-- Table Header Background -->
+    <rect x="0.5" y="0.5" width="743" height="43.5" fill="var(--surface-soft)"/>
+    <!-- Subtle Amber tint on InitialOnly row -->
+    <rect x="1" y="228.5" width="742" height="45.5" fill="var(--amber-bg)" opacity="0.32"/>
+
+    <!-- Column Vertical Dividers -->
+    <line x1="250.5" y1="0" x2="250.5" y2="320" stroke="var(--line)"/>
+    <line x1="382.5" y1="0" x2="382.5" y2="274" stroke="var(--line)"/>
+    <line x1="514.5" y1="0" x2="514.5" y2="274" stroke="var(--line)"/>
+
+    <!-- Horizontal Row Dividers -->
+    <line x1="0" y1="44.5" x2="744" y2="44.5" stroke="var(--rule)" stroke-width="1.1"/>
+    <line x1="0" y1="90.5" x2="744" y2="90.5" stroke="var(--line)"/>
+    <line x1="0" y1="136.5" x2="744" y2="136.5" stroke="var(--line)"/>
+    <line x1="0" y1="182.5" x2="744" y2="182.5" stroke="var(--line)"/>
+    <line x1="0" y1="228.5" x2="744" y2="228.5" stroke="var(--line)"/>
+    <line x1="0" y1="274.5" x2="744" y2="274.5" stroke="var(--line)"/>
+
+    <!-- Header Labels -->
+    <text x="16" y="20.5" font-size="11" font-weight="800" fill="var(--ink-strong)">同步条件</text>
+    <text x="16" y="35.5" font-size="9.5" font-weight="600" fill="var(--ink-muted)">判定依据 / 控制维度</text>
+
+    <text x="316.5" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="var(--green-text)">客户端 A</text>
+    <text x="316.5" y="35.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-muted)">Owner · Auto</text>
+
+    <text x="448.5" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="var(--teal-text)">客户端 B</text>
+    <text x="448.5" y="35.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-muted)">Other · Sim</text>
+
+    <text x="629" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink-strong)">同步时机</text>
+    <text x="562" y="35.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-muted)">首次建通道</text>
+    <text x="629" y="35.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-muted)">后续变更</text>
+    <text x="696" y="35.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-muted)">再次变更</text>
+
+    <!-- ROW 1: Default / COND_None -->
+    <g transform="translate(0, 44.5)">
+      <rect width="3.5" height="46" fill="var(--cobalt)"/>
+      <text x="16" y="20.5" font-size="11.5" font-weight="800" fill="var(--ink-strong)">DOREPLIFETIME</text>
+      <text x="16" y="36.5" font-size="9.5" font-weight="600" fill="var(--ink-sub)">COND_None · 所有相关客户端</text>
+
+      <!-- Client A: Sync -->
+      <rect x="272" y="12" width="89" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+      <circle cx="290" cy="23" r="3.5" fill="var(--green)"/>
+      <text x="323" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green-text)">同步</text>
+
+      <!-- Client B: Sync -->
+      <rect x="404" y="12" width="89" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+      <circle cx="422" cy="23" r="3.5" fill="var(--green)"/>
+      <text x="455" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green-text)">同步</text>
+
+      <!-- Timeline: Always Sync -->
+      <line x1="562" y1="23" x2="696" y2="23" stroke="var(--cobalt)" stroke-width="1.8"/>
+      <circle cx="562" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="629" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="696" cy="23" r="5" fill="var(--cobalt)"/>
+    </g>
+
+    <!-- ROW 2: COND_OwnerOnly -->
+    <g transform="translate(0, 90.5)">
+      <rect width="3.5" height="46" fill="var(--green)"/>
+      <text x="16" y="20.5" font-size="11.5" font-weight="800" fill="var(--ink-strong)">COND_OwnerOnly</text>
+      <text x="16" y="36.5" font-size="9.5" font-weight="600" fill="var(--ink-sub)">Owner 链指向自己 · 空间维度</text>
+
+      <!-- Client A: Sync -->
+      <rect x="272" y="12" width="89" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+      <circle cx="290" cy="23" r="3.5" fill="var(--green)"/>
+      <text x="323" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green-text)">同步</text>
+
+      <!-- Client B: Skip -->
+      <rect x="404" y="12" width="89" height="22" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 2.5"/>
+      <g transform="translate(422, 23)" stroke="var(--red)" stroke-width="1.7" stroke-linecap="round">
+        <line x1="-3.2" y1="-3.2" x2="3.2" y2="3.2"/>
+        <line x1="3.2" y1="-3.2" x2="-3.2" y2="3.2"/>
+      </g>
+      <text x="455" y="26.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-text)">跳过</text>
+
+      <!-- Timeline: Always Sync -->
+      <line x1="562" y1="23" x2="696" y2="23" stroke="var(--cobalt)" stroke-width="1.8"/>
+      <circle cx="562" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="629" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="696" cy="23" r="5" fill="var(--cobalt)"/>
+    </g>
+
+    <!-- ROW 3: COND_SkipOwner -->
+    <g transform="translate(0, 136.5)">
+      <rect width="3.5" height="46" fill="var(--green)"/>
+      <text x="16" y="20.5" font-size="11.5" font-weight="800" fill="var(--ink-strong)">COND_SkipOwner</text>
+      <text x="16" y="36.5" font-size="9.5" font-weight="600" fill="var(--ink-sub)">Owner 链不指向自己 · 空间维度</text>
+
+      <!-- Client A: Skip -->
+      <rect x="272" y="12" width="89" height="22" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 2.5"/>
+      <g transform="translate(290, 23)" stroke="var(--red)" stroke-width="1.7" stroke-linecap="round">
+        <line x1="-3.2" y1="-3.2" x2="3.2" y2="3.2"/>
+        <line x1="3.2" y1="-3.2" x2="-3.2" y2="3.2"/>
+      </g>
+      <text x="323" y="26.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-text)">跳过</text>
+
+      <!-- Client B: Sync -->
+      <rect x="404" y="12" width="89" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+      <circle cx="422" cy="23" r="3.5" fill="var(--green)"/>
+      <text x="455" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green-text)">同步</text>
+
+      <!-- Timeline: Always Sync -->
+      <line x1="562" y1="23" x2="696" y2="23" stroke="var(--cobalt)" stroke-width="1.8"/>
+      <circle cx="562" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="629" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="696" cy="23" r="5" fill="var(--cobalt)"/>
+    </g>
+
+    <!-- ROW 4: COND_SimulatedOnly -->
+    <g transform="translate(0, 182.5)">
+      <rect width="3.5" height="46" fill="var(--teal)"/>
+      <text x="16" y="20.5" font-size="11.5" font-weight="800" fill="var(--ink-strong)">COND_SimulatedOnly</text>
+      <text x="16" y="36.5" font-size="9.5" font-weight="600" fill="var(--teal-text)">LocalRole == SimulatedProxy</text>
+
+      <!-- Client A: Skip -->
+      <rect x="272" y="12" width="89" height="22" rx="2" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 2.5"/>
+      <g transform="translate(290, 23)" stroke="var(--red)" stroke-width="1.7" stroke-linecap="round">
+        <line x1="-3.2" y1="-3.2" x2="3.2" y2="3.2"/>
+        <line x1="3.2" y1="-3.2" x2="-3.2" y2="3.2"/>
+      </g>
+      <text x="323" y="26.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-text)">跳过</text>
+
+      <!-- Client B: Sync -->
+      <rect x="404" y="12" width="89" height="22" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+      <circle cx="422" cy="23" r="3.5" fill="var(--green)"/>
+      <text x="455" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green-text)">同步</text>
+
+      <!-- Timeline: Always Sync -->
+      <line x1="562" y1="23" x2="696" y2="23" stroke="var(--cobalt)" stroke-width="1.8"/>
+      <circle cx="562" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="629" cy="23" r="5" fill="var(--cobalt)"/>
+      <circle cx="696" cy="23" r="5" fill="var(--cobalt)"/>
+    </g>
+
+    <!-- ROW 5: COND_InitialOnly -->
+    <g transform="translate(0, 228.5)">
+      <rect width="3.5" height="46" fill="var(--amber)"/>
+      <text x="16" y="20.5" font-size="11.5" font-weight="800" fill="var(--ink-strong)">COND_InitialOnly</text>
+      <text x="16" y="36.5" font-size="9.5" font-weight="600" fill="var(--amber-text)">通道首次同步发当前值 · 时间维度</text>
+
+      <!-- Client A: Initial Only -->
+      <rect x="272" y="12" width="89" height="22" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+      <circle cx="288" cy="23" r="3.5" fill="var(--amber)"/>
+      <text x="323" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--amber-text)">仅首次</text>
+
+      <!-- Client B: Initial Only -->
+      <rect x="404" y="12" width="89" height="22" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+      <circle cx="420" cy="23" r="3.5" fill="var(--amber)"/>
+      <text x="455" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--amber-text)">仅首次</text>
+
+      <!-- Timeline: First Only, Later Ignored -->
+      <line x1="562" y1="23" x2="696" y2="23" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <circle cx="562" cy="23" r="5" fill="var(--amber)"/>
+      <circle cx="629" cy="23" r="6" fill="var(--surface)" stroke="var(--red)" stroke-width="1.2"/>
+      <g transform="translate(629, 23)" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round">
+        <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8"/>
+        <line x1="2.8" y1="-2.8" x2="-2.8" y2="2.8"/>
+      </g>
+      <circle cx="696" cy="23" r="6" fill="var(--surface)" stroke="var(--red)" stroke-width="1.2"/>
+      <g transform="translate(696, 23)" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round">
+        <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8"/>
+        <line x1="2.8" y1="-2.8" x2="-2.8" y2="2.8"/>
+      </g>
+    </g>
+
+    <!-- ROW 6: COND_Custom -->
+    <g transform="translate(0, 274.5)">
+      <rect width="3.5" height="45" fill="var(--ink-muted)"/>
+      <text x="16" y="20" font-size="11.5" font-weight="800" fill="var(--ink-strong)">COND_Custom</text>
+      <text x="16" y="36" font-size="9.5" font-weight="600" fill="var(--ink-sub)">PreReplication() · 动态开关</text>
+
+      <!-- Spans Columns 2-4 -->
+      <rect x="272" y="10" width="450" height="25" rx="2" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="497" y="26" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--ink-sub)">运行时通过 DOREPLIFETIME_ACTIVE_OVERRIDE(类, 变量, bActive) 按条件启停</text>
+    </g>
+  </g>
+
+  <!-- Footer Notes Strip -->
+  <rect x="1" y="425.5" width="778" height="51.5" fill="var(--surface-soft)"/>
+  <line x1="1" y1="425.5" x2="779" y2="425.5" stroke="var(--rule)"/>
+  <g font-size="10.2" font-weight="600" fill="var(--ink-sub)">
+    <rect x="20" y="439" width="8" height="8" rx="1" fill="var(--teal)"/>
+    <text x="35" y="446.5">易混：若 Actor 归 A 所有但在 A 端为 SimulatedProxy（如武器/召唤物），COND_SkipOwner 跳过 A，COND_SimulatedOnly 仍发给 A。</text>
+    <circle cx="24" cy="462.5" r="4" fill="var(--amber)"/>
+    <text x="35" y="466">时机：COND_InitialOnly 按客户端 ActorChannel 独立计算，中途加入的新客户端仍会收到当时服务端的值。</text>
+  </g>
+</svg>
