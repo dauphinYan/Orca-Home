@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" viewBox="0 0 780 330" role="img" aria-labelledby="title desc">
+  <title id="title">FFloatProperty 属性描述与实例内存偏移示意图</title>
+  <desc id="desc">HeroA 与 HeroB 两个实例共享同一份 FFloatProperty 属性描述，各自通过对象起始地址（0x1000、0x2000）加上相同的偏移量 d 定位并存取各自的 Health 字段值（100 与 35）。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --teal: #0e95a3;
+      --teal-text: #096d78;
+      --teal-bg: #ebf9fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --teal: #2ec7d6;
+        --teal-text: #8ae5ee;
+        --teal-bg: #11282e;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+  </style>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--cobalt)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Blueprint Panel -->
+  <rect x="0.5" y="0.5" width="779" height="329" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="253" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 01 · FPROPERTY MEMORY OFFSET</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">BASE + OFFSET</text>
+
+  <!-- Corner Micro Ticks -->
+  <path d="M 10 52 V 46 H 16 M 770 52 V 46 H 764" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+
+  <!-- Branching Connectors (Top Card -> Instance Cards) -->
+  <path d="M 390 128 V 152 M 390 152 H 201 V 172" fill="none" stroke="var(--cobalt)" stroke-width="1.6" marker-end="url(#arrow-cobalt)"/>
+  <path d="M 390 152 H 579 V 172" fill="none" stroke="var(--cobalt)" stroke-width="1.6" marker-end="url(#arrow-cobalt)"/>
+  <circle cx="390" cy="128" r="3.2" fill="var(--cobalt)"/>
+
+  <!-- Masked Offset Label on Branch Bus -->
+  <rect x="336" y="140.5" width="108" height="23" rx="2" fill="var(--bg)"/>
+  <rect x="338" y="141.5" width="104" height="21" rx="2" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="0.9"/>
+  <text x="390" y="155.5" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="0.03em" fill="var(--cobalt)">+ 偏移量 d</text>
+
+  <!-- Top Metadata Card: FFloatProperty -->
+  <g transform="translate(220, 60)">
+    <rect width="340" height="68" rx="2" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+    <rect width="3.5" height="68" fill="var(--cobalt)"/>
+    <rect x="16" y="12" width="66" height="18" rx="2" fill="var(--cobalt-bg)"/>
+    <text x="49" y="24.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="var(--cobalt)">METADATA</text>
+    <text x="92" y="26" font-size="14" font-weight="800" fill="var(--ink-strong)">FFloatProperty</text>
+    <line x1="16" y1="38" x2="324" y2="38" stroke="var(--line)"/>
+    <text x="16" y="56" font-size="11.5" font-weight="600" fill="var(--ink-sub)">属性描述 · Health · float · 偏移量 d</text>
+  </g>
+
+  <!-- Left Instance Card: HeroA -->
+  <g transform="translate(28, 176)">
+    <rect width="346" height="100" rx="2" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.2"/>
+    <rect width="3.5" height="100" fill="var(--teal)"/>
+    <rect x="16" y="11" width="66" height="18" rx="2" fill="var(--teal-bg)"/>
+    <text x="49" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="var(--teal-text)">INSTANCE</text>
+    <text x="92" y="25" font-size="14" font-weight="800" fill="var(--ink-strong)">HeroA</text>
+    <text x="330" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink-sub)">起始地址 0x1000</text>
+    <line x1="16" y1="36" x2="330" y2="36" stroke="var(--line)"/>
+
+    <!-- Address Ticks -->
+    <text x="16" y="52" font-size="9.5" font-weight="700" fill="var(--ink-muted)">0x1000</text>
+    <line x1="16" y1="55" x2="16" y2="60" stroke="var(--line)" stroke-width="1"/>
+    <text x="122" y="52" font-size="9.5" font-weight="800" fill="var(--teal-text)">0x1000 + d</text>
+    <line x1="122" y1="55" x2="122" y2="60" stroke="var(--teal)" stroke-width="1.2"/>
+
+    <!-- Memory Strip -->
+    <rect x="16" y="60" width="106" height="28" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+    <text x="69" y="74.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">...</text>
+    <rect x="278" y="60" width="52" height="28" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+    <text x="304" y="74.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">...</text>
+    <rect x="122" y="60" width="156" height="28" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="1.4"/>
+    <text x="200" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--teal-text)">Health = 100</text>
+  </g>
+
+  <!-- Right Instance Card: HeroB -->
+  <g transform="translate(406, 176)">
+    <rect width="346" height="100" rx="2" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.2"/>
+    <rect width="3.5" height="100" fill="var(--teal)"/>
+    <rect x="16" y="11" width="66" height="18" rx="2" fill="var(--teal-bg)"/>
+    <text x="49" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="var(--teal-text)">INSTANCE</text>
+    <text x="92" y="25" font-size="14" font-weight="800" fill="var(--ink-strong)">HeroB</text>
+    <text x="330" y="24" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink-sub)">起始地址 0x2000</text>
+    <line x1="16" y1="36" x2="330" y2="36" stroke="var(--line)"/>
+
+    <!-- Address Ticks -->
+    <text x="16" y="52" font-size="9.5" font-weight="700" fill="var(--ink-muted)">0x2000</text>
+    <line x1="16" y1="55" x2="16" y2="60" stroke="var(--line)" stroke-width="1"/>
+    <text x="122" y="52" font-size="9.5" font-weight="800" fill="var(--teal-text)">0x2000 + d</text>
+    <line x1="122" y1="55" x2="122" y2="60" stroke="var(--teal)" stroke-width="1.2"/>
+
+    <!-- Memory Strip -->
+    <rect x="16" y="60" width="106" height="28" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+    <text x="69" y="74.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">...</text>
+    <rect x="278" y="60" width="52" height="28" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+    <text x="304" y="74.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">...</text>
+    <rect x="122" y="60" width="156" height="28" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="1.4"/>
+    <text x="200" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--teal-text)">Health = 35</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect x="1" y="294.5" width="778" height="34.5" fill="var(--surface-soft)"/>
+  <line x1="1" y1="294.5" x2="779" y2="294.5" stroke="var(--rule)"/>
+  <text x="28" y="315.5" font-size="10.5" font-weight="700" fill="var(--ink-strong)">ContainerPtrToValuePtr&lt;float&gt;(Object) = 起始地址 + d</text>
+
+  <g font-size="10.5" font-weight="600" fill="var(--ink-sub)">
+    <rect x="556" y="307" width="11" height="11" rx="1.5" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="1.1"/>
+    <text x="573" y="316">共享属性描述</text>
+    <rect x="662" y="307" width="11" height="11" rx="1.5" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="1.1"/>
+    <text x="679" y="316">实例独立内存</text>
+  </g>
+</svg>

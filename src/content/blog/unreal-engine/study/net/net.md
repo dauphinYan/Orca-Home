@@ -70,15 +70,15 @@ Dedicated Server（专用服务器）的特点是运行在远程机房或云端�
 
 ![玩家 A 的 Pawn 在服务器是 Authority，在客户端 A 是 AutonomousProxy，在客户端 B 是 SimulatedProxy](./net.assets/pawn-roles.svg)
 
-#### 设计思想
+> 为什么代理要拆分成 `AutonomousProxy` 和 `SimulatedProxy` 两种？
+> 
+> 主要目的是为了兼顾操作手感以及带宽性能的消耗：
+> - 玩家控制的自主代理需要极低的响应延迟，因此赋予它客户端预测、服务器校正以及 RPC 调用的能力。
+> - 其他玩家的模拟代理只需要在视觉表现上平滑即可，因此无需额外的预测矫正逻辑，这样可以极大地节省带宽与性能的损耗。
 
-为什么代理要拆分成 `AutonomousProxy` 和 `SimulatedProxy` 两种？
+## Ownership
 
-主要目的是为了兼顾这个操作手感以及带宽性能的消耗。玩家控制的自主代理需要极低的响应延迟，因此赋予它客户端预测、服务器校正以及 RPC 调用的能力。而其他玩家的模拟代理只需要在视觉表现上平滑即可，因此无需额外的预测矫正逻辑，这样可以极大地节省带宽与性能的损耗。
-
-## Ownership（所有权）
-
-在网络同步过程中，Ownership 详细描述的是一个 `Actor` 归属于哪个客户端的连接。
+在网络同步过程中，Ownership 详细描述的是一个 `Actor` 归属于哪个客户端的连接（所有权）。
 
 ### Owner Chain
 
@@ -89,8 +89,13 @@ Dedicated Server（专用服务器）的特点是运行在远程机房或云端�
 
 ### 核心作用
 
-1. 决定 RPC 调用权限。客户端只能对自己拥有的 `Actor` 发起 Server RPC 调用。如果客户端对没有所有权的 `Actor` 调用 Server RPC，则会被丢弃。服务器调用 Client RPC 时，正是通过 `Actor` 的 Owner Chain 找到对应的 `UNetConnection` 把消息传递给客户端。
-2. 控制条件属性同步。配合 `DOREPLIFETIME_CONDITION` 实现精准的同步控制。例如，对于 `COND_OwnerOnly`，仅同步给拥有者；对于 `COND_SkipOwner`，它会跳过拥有者，仅同步给其他客户端。
+1. 决定 RPC 调用权限。
+    - 客户端只能对自己拥有的 `Actor` 发起 Server RPC 调用。
+    - 如果客户端对没有所有权的 `Actor` 调用 Server RPC，则会被丢弃。
+    - 服务器调用 Client RPC 时，正是通过 `Actor` 的 Owner Chain 找到对应的 `UNetConnection` 把消息传递给客户端。
+2. 控制条件属性同步。配合 `DOREPLIFETIME_CONDITION` 实现精准的同步控制。
+    - 对于 `COND_OwnerOnly`，仅同步给拥有者。
+    - 对于 `COND_SkipOwner`，它会跳过拥有者，仅同步给其他客户端。
 3. 影响网络相关性。在默认的相关性判断中，如果一个 `Actor` 的 `Owner` 是当前客户端，那么会被判定为强相关，即使超出了裁剪范围，也会保持同步，确保玩家自己的关键对象，比如召唤物、装备道具，不会莫名消失。
 
 ### 实际场景

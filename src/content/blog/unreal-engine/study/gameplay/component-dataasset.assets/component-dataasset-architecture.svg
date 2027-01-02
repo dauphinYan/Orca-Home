@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="576" viewBox="0 0 800 576" role="img" aria-labelledby="title desc">
+  <title id="title">Unreal Engine：组件化与数据驱动的职责划分</title>
+  <desc id="desc">玩家角色拥有攻击、连招、受击和闪避组件，敌人角色拥有攻击和受击组件。连招组件请求攻击，攻击组件激活技能系统，技能系统向事件分发发送事件，事件分发将受击事件传递给受击组件。连招、攻击和受击组件分别读取连招、攻击和角色配置资产。角色卡片内的标签表示组件归属；实线表示调用或事件，虚线表示读取配置。</desc>
+  <style>
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --connector: #4a66a4;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --amber: #d99600;
+      --amber-text: #8c5e00;
+      --amber-bg: #fdf5de;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --connector: #9cb0db;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --amber: #eab336;
+        --amber-text: #f3d284;
+        --amber-bg: #2b2312;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+  </style>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-call" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--connector)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Panel & Background Grid -->
+  <rect x="0.5" y="0.5" width="799" height="575" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="798" height="499" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="799" y2="40.5" stroke="var(--rule)"/>
+  <rect x="18" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="29" y="24.5" font-size="12.5" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 01 · COMPONENT &amp; DATA ARCHITECTURE</text>
+  <text x="782" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">UE GAMEPLAY</text>
+
+  <!-- Section 01: Character Layer -->
+  <rect x="18" y="55" width="292" height="18" rx="1" fill="var(--bg)"/>
+  <rect x="18" y="58" width="3" height="12" fill="var(--cobalt)"/>
+  <text x="27" y="68" font-size="11.5" font-weight="800" fill="var(--ink-strong)">01 角色层</text>
+  <text x="98" y="67.5" font-size="9.5" font-weight="500" fill="var(--ink-muted)">Character · 标签表示角色拥有的组件</text>
+
+  <!-- Player Character Card -->
+  <g transform="translate(18, 79)">
+    <rect width="372" height="84" rx="2" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+    <rect width="3.5" height="84" fill="var(--cobalt)"/>
+    <text x="18" y="24" font-size="12.5" font-weight="800" fill="var(--ink-strong)">玩家角色</text>
+    <text x="82" y="23.5" font-size="10.5" font-weight="600" fill="var(--ink-sub)">SwPlayerCharacter</text>
+    <line x1="16" y1="35" x2="356" y2="35" stroke="var(--line)"/>
+    <g transform="translate(18, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">攻击组件</text>
+    </g>
+    <g transform="translate(105, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">连招组件</text>
+    </g>
+    <g transform="translate(192, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">受击组件</text>
+    </g>
+    <g transform="translate(279, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">闪避组件</text>
+    </g>
+  </g>
+
+  <!-- Enemy Character Card -->
+  <g transform="translate(410, 79)">
+    <rect width="372" height="84" rx="2" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+    <rect width="3.5" height="84" fill="var(--cobalt)"/>
+    <text x="18" y="24" font-size="12.5" font-weight="800" fill="var(--ink-strong)">敌人角色</text>
+    <text x="82" y="23.5" font-size="10.5" font-weight="600" fill="var(--ink-sub)">SwEnemyCharacter</text>
+    <line x1="16" y1="35" x2="356" y2="35" stroke="var(--line)"/>
+    <g transform="translate(18, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">攻击组件</text>
+    </g>
+    <g transform="translate(105, 46)">
+      <rect width="78" height="26" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+      <rect width="2.5" height="26" fill="var(--green)"/>
+      <text x="40" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--green-text)">受击组件</text>
+    </g>
+  </g>
+
+  <!-- Section 02 & 03 Headings -->
+  <rect x="18" y="185" width="154" height="18" rx="1" fill="var(--bg)"/>
+  <rect x="18" y="188" width="3" height="12" fill="var(--green)"/>
+  <text x="27" y="198" font-size="11.5" font-weight="800" fill="var(--ink-strong)">02 组件层</text>
+  <text x="98" y="197.5" font-size="9.5" font-weight="500" fill="var(--ink-muted)">Components</text>
+
+  <rect x="424" y="185" width="144" height="18" rx="1" fill="var(--bg)"/>
+  <rect x="424" y="188" width="3" height="12" fill="var(--cobalt)"/>
+  <text x="433" y="198" font-size="11.5" font-weight="800" fill="var(--ink-strong)">03 系统层</text>
+  <text x="504" y="197.5" font-size="9.5" font-weight="500" fill="var(--ink-muted)">Gameplay</text>
+
+  <!-- Container Panel for Sections 02 & 03 (drawn BEFORE arrows and cards) -->
+  <rect x="18" y="209" width="764" height="206" rx="2" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="1"/>
+
+  <!-- Solid Call / Event Connectors (Top Row & Downward Hit Event) -->
+  <line x1="180" y1="263" x2="225" y2="263" stroke="var(--connector)" stroke-width="1.5" marker-end="url(#arrow-call)"/>
+  <rect x="182" y="241" width="44" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="204" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-sub)">请求攻击</text>
+
+  <line x1="376" y1="263" x2="421" y2="263" stroke="var(--connector)" stroke-width="1.5" marker-end="url(#arrow-call)"/>
+  <rect x="378" y="241" width="44" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="400" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-sub)">激活技能</text>
+
+  <line x1="572" y1="263" x2="617" y2="263" stroke="var(--connector)" stroke-width="1.5" marker-end="url(#arrow-call)"/>
+  <rect x="574" y="241" width="44" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="596" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-sub)">发送事件</text>
+
+  <line x1="694" y1="295" x2="694" y2="336" stroke="var(--connector)" stroke-width="1.5" marker-end="url(#arrow-call)"/>
+  <rect x="703" y="309" width="48" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="707" y="320.5" font-size="9.5" font-weight="700" fill="var(--ink-sub)">受击事件</text>
+
+  <!-- Dashed Amber Data-Read Connectors (drawn BEFORE cards and masks) -->
+  <line x1="106" y1="295" x2="106" y2="460" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <rect x="89" y="361" width="34" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="106" y="372.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber-text)">读取</text>
+
+  <line x1="302" y1="295" x2="302" y2="460" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <rect x="285" y="361" width="34" height="16" rx="2" fill="var(--surface-soft)"/>
+  <text x="302" y="372.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber-text)">读取</text>
+
+  <line x1="694" y1="399" x2="694" y2="460" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <rect x="677" y="427" width="34" height="16" rx="2" fill="var(--bg)"/>
+  <text x="694" y="438.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--amber-text)">读取</text>
+
+  <!-- Subtle label above DodgeComponent -->
+  <text x="498" y="328" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-muted)">其他独立能力</text>
+
+  <!-- Top Row Cards (Cols 1..4) -->
+  <!-- Col 1: ComboComponent -->
+  <g transform="translate(32, 231)">
+    <rect width="148" height="64" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.1"/>
+    <rect width="3.5" height="64" fill="var(--green)"/>
+    <text x="75.75" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">连招组件</text>
+    <text x="75.75" y="46.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-sub)">ComboComponent</text>
+  </g>
+
+  <!-- Col 2: AttackComponent -->
+  <g transform="translate(228, 231)">
+    <rect width="148" height="64" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.1"/>
+    <rect width="3.5" height="64" fill="var(--green)"/>
+    <text x="75.75" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">攻击组件</text>
+    <text x="75.75" y="46.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-sub)">AttackComponent</text>
+  </g>
+
+  <!-- Col 3: AbilitySystemComponent -->
+  <g transform="translate(424, 231)">
+    <rect width="148" height="64" rx="2" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="1.1"/>
+    <rect width="3.5" height="64" fill="var(--cobalt)"/>
+    <text x="75.75" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">技能系统</text>
+    <text x="75.75" y="46.5" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-sub)">AbilitySystemComponent</text>
+  </g>
+
+  <!-- Col 4: Gameplay Events -->
+  <g transform="translate(620, 231)">
+    <rect width="148" height="64" rx="2" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="1.1"/>
+    <rect width="3.5" height="64" fill="var(--cobalt)"/>
+    <text x="75.75" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">事件分发</text>
+    <text x="75.75" y="46.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-sub)">Gameplay Events</text>
+  </g>
+
+  <!-- Bottom Row Cards (Cols 3 & 4) -->
+  <!-- Col 3: DodgeComponent -->
+  <g transform="translate(424, 339)">
+    <rect width="148" height="60" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.1"/>
+    <rect width="3.5" height="60" fill="var(--green)"/>
+    <text x="75.75" y="25.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">闪避组件</text>
+    <text x="75.75" y="44.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-sub)">DodgeComponent</text>
+  </g>
+
+  <!-- Col 4: HitReactComponent -->
+  <g transform="translate(620, 339)">
+    <rect width="148" height="60" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.1"/>
+    <rect width="3.5" height="60" fill="var(--green)"/>
+    <text x="75.75" y="25.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">受击组件</text>
+    <text x="75.75" y="44.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-sub)">HitReactComponent</text>
+  </g>
+
+  <!-- Connector Origin Dots (drawn AFTER cards for clean full-circle ports) -->
+  <circle cx="180" cy="263" r="2.6" fill="var(--green)"/>
+  <circle cx="376" cy="263" r="2.6" fill="var(--green)"/>
+  <circle cx="572" cy="263" r="2.6" fill="var(--cobalt)"/>
+  <circle cx="694" cy="295" r="2.6" fill="var(--cobalt)"/>
+  <circle cx="106" cy="295" r="2.6" fill="var(--amber)"/>
+  <circle cx="302" cy="295" r="2.6" fill="var(--amber)"/>
+  <circle cx="694" cy="399" r="2.6" fill="var(--amber)"/>
+
+  <!-- Section 04: Data Assets Heading (placed in open Col 3 band above cards) -->
+  <rect x="424" y="431" width="146" height="18" rx="1" fill="var(--bg)"/>
+  <rect x="424" y="434" width="3" height="12" fill="var(--amber)"/>
+  <text x="433" y="444" font-size="11.5" font-weight="800" fill="var(--ink-strong)">04 配置层</text>
+  <text x="502" y="443.5" font-size="9.5" font-weight="500" fill="var(--ink-muted)">Data Assets</text>
+
+  <!-- Data Asset Cards (Cols 1, 2, 4) -->
+  <g transform="translate(32, 463)">
+    <rect width="148" height="60" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.1"/>
+    <rect width="3.5" height="60" fill="var(--amber)"/>
+    <text x="75.75" y="25.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">连招配置</text>
+    <text x="75.75" y="44.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--amber-text)">ComboDataAsset</text>
+  </g>
+
+  <g transform="translate(228, 463)">
+    <rect width="148" height="60" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.1"/>
+    <rect width="3.5" height="60" fill="var(--amber)"/>
+    <text x="75.75" y="25.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">攻击配置</text>
+    <text x="75.75" y="44.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--amber-text)">AttackDataAsset</text>
+  </g>
+
+  <g transform="translate(620, 463)">
+    <rect width="148" height="60" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.1"/>
+    <rect width="3.5" height="60" fill="var(--amber)"/>
+    <text x="75.75" y="25.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink-strong)">角色配置</text>
+    <text x="75.75" y="44.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--amber-text)">CharacterDataAsset</text>
+  </g>
+
+  <!-- Footer Legend Strip -->
+  <rect x="1" y="541" width="798" height="34" fill="var(--surface-soft)"/>
+  <line x1="1" y1="540.5" x2="799" y2="540.5" stroke="var(--rule)"/>
+
+  <line x1="20" y1="558" x2="50" y2="558" stroke="var(--connector)" stroke-width="1.5" marker-end="url(#arrow-call)"/>
+  <circle cx="20" cy="558" r="2.2" fill="var(--connector)"/>
+  <text x="60" y="561.5" font-size="10" font-weight="600" fill="var(--ink-sub)">调用 / 事件</text>
+
+  <line x1="146" y1="558" x2="176" y2="558" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <circle cx="146" cy="558" r="2.2" fill="var(--amber)"/>
+  <text x="186" y="561.5" font-size="10" font-weight="600" fill="var(--ink-sub)">读取配置</text>
+
+  <line x1="258" y1="550" x2="258" y2="566" stroke="var(--line)" stroke-width="1"/>
+
+  <rect x="278" y="553" width="10" height="10" rx="1.5" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+  <rect x="278" y="553" width="3" height="10" fill="var(--green)"/>
+  <text x="294" y="561.5" font-size="10" font-weight="600" fill="var(--ink-sub)">组件</text>
+
+  <rect x="336" y="553" width="10" height="10" rx="1.5" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="1"/>
+  <rect x="336" y="553" width="3" height="10" fill="var(--cobalt)"/>
+  <text x="352" y="561.5" font-size="10" font-weight="600" fill="var(--ink-sub)">系统能力</text>
+
+  <rect x="416" y="553" width="10" height="10" rx="1.5" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+  <rect x="416" y="553" width="3" height="10" fill="var(--amber)"/>
+  <text x="432" y="561.5" font-size="10" font-weight="600" fill="var(--ink-sub)">配置资产</text>
+
+  <text x="782" y="561.5" text-anchor="end" font-size="9.5" font-weight="500" fill="var(--ink-muted)">职责划分示例 · 仅展示主要协作关系</text>
+</svg>

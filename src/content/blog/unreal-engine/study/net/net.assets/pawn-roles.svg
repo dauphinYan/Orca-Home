@@ -1,35 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="335" viewBox="0 0 480 268" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="324" viewBox="0 0 780 324" role="img" aria-labelledby="title desc">
   <title id="title">玩家 A 的 Pawn 在三端的 LocalRole</title>
-  <desc id="desc">同一名玩家控制的联网角色在服务器是权威角色，在客户端 A 是自主代理，在客户端 B 是模拟代理。</desc>
+  <desc id="desc">同一名玩家控制的联网角色在服务器是 ROLE_Authority，在客户端 A 是 ROLE_AutonomousProxy，在客户端 B 是 ROLE_SimulatedProxy。</desc>
   <style>
-    :root { --ink:#192238; --sub:#50596d; --base:#fff; --soft:#f5f6fa; --rule:#d8dde8; --line:#8894ab; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --green:#196b4b; --mint:#e8f7ef; --leaf:#a2d8bc }
-    @media (prefers-color-scheme: dark) {
-      :root { --ink:#f0f2fb; --sub:#bbc4d6; --base:#20232e; --soft:#292e3b; --rule:#454c5e; --line:#8e9bb5; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --green:#8be0b3; --mint:#203f35; --leaf:#417b63 }
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #edf1f8;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --teal: #0e95a3;
+      --teal-text: #096d78;
+      --teal-bg: #ebf9fa;
     }
-    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #17233a;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --teal: #2ec7d6;
+        --teal-text: #8ae5ee;
+        --teal-bg: #11282e;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
   </style>
   <defs>
-    <g id="rack" fill="none" stroke-width="2"><rect x="1" y="2" width="26" height="10" rx="2"/><rect x="1" y="16" width="26" height="10" rx="2"/><path d="M6 7h.1M6 21h.1M18 7h4M18 21h4"/></g>
-    <g id="pad" fill="none" stroke-width="2"><path d="M9 6h10q5 0 6 6l2 9q-1 5-5 2l-4-4h-8l-4 4q-4 3-5-2l2-9q1-6 6-6zM6 13h6M9 10v6M18 14h.1M21 11h.1"/></g>
-    <g id="eye" fill="none" stroke-width="2"><path d="M1 14q13-18 26 0-13 18-26 0z"/><circle cx="14" cy="14" r="4"/></g>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--teal)"/>
+    </marker>
   </defs>
-  <rect x=".5" y=".5" width="479" height="267" rx="14" fill="var(--base)"/>
-  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
-    <text x="240" y="33" fill="var(--ink)" font-size="18" font-weight="700">玩家 A 的 Pawn 在各端的 LocalRole</text>
-    <path d="M240 120V139M126 158V145q0-6 6-6H348q6 0 6 6V158" fill="none" stroke="var(--line)" stroke-width="1.6"/>
-    <rect x="138" y="51" width="204" height="69" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
-    <use href="#rack" transform="translate(158 72) scale(0.929)" stroke="var(--blue)"/>
-    <text x="251" y="78" fill="var(--blue)" font-size="16">独立服务器</text>
-    <text x="251" y="103" fill="var(--blue)" font-size="19" font-weight="700">Authority</text>
-    <rect x="20" y="158" width="212" height="92" rx="9" fill="var(--mint)" stroke="var(--leaf)"/>
-    <use href="#pad" transform="translate(71 169) scale(0.786)" stroke="var(--green)"/>
-    <text x="141" y="186" fill="var(--green)" font-size="16">客户端 A</text>
-    <text x="126" y="212" fill="var(--green)" font-size="18" font-weight="700">AutonomousProxy</text>
-    <text x="126" y="236" fill="var(--green)" font-size="16">自己操控 · 本地预测</text>
-    <rect x="248" y="158" width="212" height="92" rx="9" fill="var(--soft)" stroke="var(--rule)"/>
-    <use href="#eye" transform="translate(299 169) scale(0.786)" stroke="var(--ink)"/>
-    <text x="369" y="186" fill="var(--ink)" font-size="16">客户端 B</text>
-    <text x="354" y="212" fill="var(--ink)" font-size="18" font-weight="700">SimulatedProxy</text>
-    <text x="354" y="236" fill="var(--sub)" font-size="16">观察他人 · 平滑移动</text>
+
+  <!-- Outer Panel -->
+  <rect x="0.5" y="0.5" width="779" height="323" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="247" fill="url(#bp-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 02 · ACTOR NETROLE</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">PLAYER A PAWN</text>
+
+  <!-- Corner Micro Ticks -->
+  <path d="M 10 52 V 46 H 16 M 770 52 V 46 H 764" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+
+  <!-- Connectors: Server <-> Client A (bidirectional) and Server -> Client B (one-way) -->
+  <path d="M 332 132 V 156 H 196 V 184" fill="none" stroke="var(--green)" stroke-width="1.7" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <path d="M 448 128 V 156 H 584 V 184" fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#arrow-teal)"/>
+  <circle cx="448" cy="128" r="3" fill="var(--cobalt)"/>
+
+  <!-- Edge Labels (explicit opaque bg rects to mask grid & connector) -->
+  <rect x="200" y="146" width="120" height="20" rx="2" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.9"/>
+  <text x="260" y="159.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--green-text)">状态同步 · RPC</text>
+
+  <rect x="466" y="146" width="108" height="20" rx="2" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="0.9"/>
+  <text x="520" y="159.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--teal-text)">单向状态同步</text>
+
+  <!-- Server Node -->
+  <g transform="translate(230, 56)">
+    <rect width="320" height="72" rx="2" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.3"/>
+    <rect width="3.5" height="72" fill="var(--cobalt)"/>
+    <text x="16" y="25" font-size="13.5" font-weight="800" fill="var(--ink-strong)">独立服务器</text>
+    <rect x="220" y="11" width="84" height="18" rx="2" fill="var(--cobalt-bg)"/>
+    <text x="262" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.05em" fill="var(--cobalt)">AUTHORITY</text>
+    <line x1="16" y1="36.5" x2="304" y2="36.5" stroke="var(--line)"/>
+    <text x="16" y="57.5" font-size="11.5" font-weight="700" fill="var(--cobalt)">LocalRole = ROLE_Authority</text>
+  </g>
+
+  <!-- Client A Node -->
+  <g transform="translate(36, 188)">
+    <rect width="320" height="80" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="80" fill="var(--green)"/>
+    <text x="16" y="25" font-size="13.5" font-weight="800" fill="var(--ink-strong)">客户端 A（操控者）</text>
+    <rect x="186" y="11" width="118" height="18" rx="2" fill="var(--green-bg)"/>
+    <text x="245" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--green-text)">AUTONOMOUS</text>
+    <line x1="16" y1="36.5" x2="304" y2="36.5" stroke="var(--line)"/>
+    <text x="16" y="55" font-size="11" font-weight="700" fill="var(--green-text)">LocalRole = ROLE_AutonomousProxy</text>
+    <text x="16" y="71" font-size="10.5" font-weight="500" fill="var(--ink-sub)">本地预测 · 服务器校正 · 可发 Server RPC</text>
+  </g>
+
+  <!-- Client B Node -->
+  <g transform="translate(424, 188)">
+    <rect width="320" height="80" rx="2" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.2"/>
+    <rect width="3.5" height="80" fill="var(--teal)"/>
+    <text x="16" y="25" font-size="13.5" font-weight="800" fill="var(--ink-strong)">客户端 B（观察者）</text>
+    <rect x="196" y="11" width="108" height="18" rx="2" fill="var(--teal-bg)"/>
+    <text x="250" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--teal-text)">SIMULATED</text>
+    <line x1="16" y1="36.5" x2="304" y2="36.5" stroke="var(--line)"/>
+    <text x="16" y="55" font-size="11" font-weight="700" fill="var(--teal-text)">LocalRole = ROLE_SimulatedProxy</text>
+    <text x="16" y="71" font-size="10.5" font-weight="500" fill="var(--ink-sub)">接收状态 · 平滑插值表现 · 节省带宽</text>
+  </g>
+
+  <!-- Footer Legend Strip -->
+  <rect x="1" y="288.5" width="778" height="34.5" fill="var(--surface-soft)"/>
+  <line x1="1" y1="288.5" x2="779" y2="288.5" stroke="var(--rule)"/>
+  <g font-size="10.5" font-weight="600" fill="var(--ink-sub)">
+    <line x1="24" y1="306" x2="48" y2="306" stroke="var(--green)" stroke-width="2"/>
+    <text x="55" y="309.5">低延迟操作响应（双向交互）</text>
+    <line x1="252" y1="306" x2="276" y2="306" stroke="var(--teal)" stroke-width="2"/>
+    <text x="283" y="309.5">纯视觉平滑模拟（无需预测校正）</text>
   </g>
 </svg>

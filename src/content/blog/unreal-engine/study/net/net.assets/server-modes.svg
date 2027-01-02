@@ -1,36 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 480 248" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="316" viewBox="0 0 780 316" role="img" aria-labelledby="title desc">
   <title id="title">Dedicated Server 与 Listen Server</title>
-  <desc id="desc">独立服务器没有本地玩家，A 和 B 都通过网络连接。监听服务器由玩家 A 托管，只有 B 需要远程连接。</desc>
+  <desc id="desc">独立服务器为无本地玩家的独立进程，玩家 A 和 B 都通过远程网络连接；监听服务器由玩家 A 主机兼任，只有玩家 B 需要远程连接。</desc>
   <style>
-    :root { --ink:#192238; --base:#fff; --rule:#d8dde8; --line:#8894ab; --blue:#354fb5; --sky:#ecf0ff; --lav:#b6c4f5; --green:#196b4b }
-    @media (prefers-color-scheme: dark) {
-      :root { --ink:#f0f2fb; --base:#20232e; --rule:#454c5e; --line:#8e9bb5; --blue:#afc1ff; --sky:#29365c; --lav:#526ba9; --green:#8be0b3 }
+    :root {
+      --bg: #fefeff;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --grid: #e8edf7;
+      --border: #6f94c9;
+      --rule: #b4c8e4;
+      --line: #c8d6ec;
+      --ink-strong: #00238a;
+      --ink: #0032a0;
+      --ink-sub: #4a66a4;
+      --ink-muted: #7d96c6;
+      --cobalt: #003ca8;
+      --cobalt-bg: #eef3fe;
+      --green: #12a56b;
+      --green-text: #0d7a4f;
+      --green-bg: #edf9f3;
+      --amber: #d99600;
+      --amber-text: #8c5e00;
+      --amber-bg: #fdf5de;
     }
-    text { font-family: Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1628;
+        --surface: #131c33;
+        --surface-soft: #0d1425;
+        --grid: #18253d;
+        --border: #3c649f;
+        --rule: #223959;
+        --line: #213657;
+        --ink-strong: #c8d6fa;
+        --ink: #afc4f2;
+        --ink-sub: #9cb0db;
+        --ink-muted: #7c93c2;
+        --cobalt: #6990ea;
+        --cobalt-bg: #152341;
+        --green: #2fd193;
+        --green-text: #8be7c1;
+        --green-bg: #132a22;
+        --amber: #eab336;
+        --amber-text: #f3d284;
+        --amber-bg: #2b2312;
+      }
+    }
+    text {
+      font-family: "Noto Sans Mono", "Cascadia Mono", Consolas, ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
   </style>
   <defs>
-    <g id="rack" fill="none" stroke-width="2"><rect x="1" y="2" width="26" height="10" rx="2"/><rect x="1" y="16" width="26" height="10" rx="2"/><path d="M6 7h.1M6 21h.1M18 7h4M18 21h4"/></g>
-    <g id="pc" fill="none" stroke-width="2"><rect x="1" y="3" width="26" height="17" rx="2"/><path d="M14 20v5M7 25h14"/></g>
+    <pattern id="iso-grid" width="48" height="27.7" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 48 27.7 M 48 0 L 0 27.7" fill="none" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--cobalt)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--amber)"/>
+    </marker>
   </defs>
-  <rect x=".5" y=".5" width="479" height="247" rx="14" fill="var(--base)"/>
-  <g text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M240 20V228" fill="none" stroke="var(--rule)" stroke-width="1"/>
-    <text x="122" y="36" fill="var(--ink)" font-size="19" font-weight="700">Dedicated Server</text>
-    <rect x="26" y="54" width="192" height="76" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
-    <text x="358" y="36" fill="var(--ink)" font-size="19" font-weight="700">Listen Server</text>
-    <rect x="262" y="54" width="192" height="76" rx="9" fill="var(--sky)" stroke="var(--lav)"/>
-    <use href="#rack" transform="translate(108 63) scale(1)" stroke="var(--blue)"/>
-    <text x="122" y="116" fill="var(--blue)" font-size="16" font-weight="700">独立进程 · 无本地玩家</text>
-    <use href="#rack" transform="translate(320 63) scale(1)" stroke="var(--blue)"/>
-    <text x="358" y="83" fill="var(--blue)" font-size="18" font-weight="700">+</text>
-    <use href="#pc" transform="translate(368 63) scale(1)" stroke="var(--blue)"/>
-    <text x="358" y="116" fill="var(--blue)" font-size="17" font-weight="700">主机 · 玩家 A</text>
-    <path d="M122 130v20M71 173v-17q0-6 6-6h90q6 0 6 6v17M358 130v43" fill="none" stroke="var(--line)" stroke-width="1.6"/>
-    <use href="#pc" transform="translate(56 175) scale(1.071)" stroke="var(--green)"/>
-    <text x="71" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 A</text>
-    <use href="#pc" transform="translate(158 175) scale(1.071)" stroke="var(--green)"/>
-    <text x="173" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 B</text>
-    <use href="#pc" transform="translate(343 175) scale(1.071)" stroke="var(--green)"/>
-    <text x="358" y="228" fill="var(--green)" font-size="17" font-weight="700">玩家 B</text>
+
+  <!-- Outer Panel -->
+  <rect x="0.5" y="0.5" width="779" height="315" rx="2" fill="var(--bg)" stroke="var(--border)"/>
+  <rect x="1" y="41" width="778" height="239" fill="url(#iso-grid)"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="40.5" x2="779" y2="40.5" stroke="var(--rule)"/>
+  <rect x="16" y="13" width="3" height="14" fill="var(--cobalt)"/>
+  <text x="27" y="24.5" font-size="13" font-weight="800" letter-spacing="0.06em" fill="var(--ink-strong)">FIG 01 · SERVER TOPOLOGY</text>
+  <text x="762" y="24" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.07em" fill="var(--ink-muted)">DEDICATED vs LISTEN</text>
+
+  <!-- Center Divider -->
+  <line x1="390.5" y1="41" x2="390.5" y2="280" stroke="var(--rule)"/>
+
+  <!-- Left Panel: Dedicated Server -->
+  <rect x="24" y="54" width="136" height="20" rx="2" fill="var(--cobalt-bg)" stroke="var(--cobalt)" stroke-width="0.9"/>
+  <text x="92" y="67.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--cobalt)">NM_DedicatedServer</text>
+  <text x="366" y="68" text-anchor="end" font-size="12" font-weight="800" fill="var(--ink-strong)">Dedicated Server</text>
+
+  <!-- Dedicated Server Connectors -->
+  <circle cx="195" cy="146" r="3" fill="var(--cobalt)"/>
+  <path d="M 195 149 V 178 H 108 V 206" fill="none" stroke="var(--cobalt)" stroke-width="1.6" marker-end="url(#arrow-cobalt)"/>
+  <path d="M 195 178 H 282 V 206" fill="none" stroke="var(--cobalt)" stroke-width="1.6" marker-end="url(#arrow-cobalt)"/>
+  <rect x="155" y="168.5" width="80" height="19" rx="2" fill="var(--bg)" stroke="var(--line)" stroke-width="0.9"/>
+  <text x="195" y="181.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-sub)">远程连接</text>
+
+  <!-- Dedicated Server Card -->
+  <g transform="translate(65, 86)">
+    <rect width="260" height="60" rx="2" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+    <rect width="3.5" height="60" fill="var(--cobalt)"/>
+    <text x="16" y="25" font-size="13.5" font-weight="800" fill="var(--ink-strong)">独立服务器进程</text>
+    <text x="16" y="45" font-size="11" font-weight="500" fill="var(--ink-sub)">无本地玩家 · 纯逻辑运算</text>
+  </g>
+
+  <!-- Dedicated Clients -->
+  <g transform="translate(34, 210)">
+    <rect width="148" height="50" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="50" fill="var(--green)"/>
+    <text x="15" y="22" font-size="12.5" font-weight="800" fill="var(--ink-strong)">玩家 A</text>
+    <text x="15" y="39" font-size="10" font-weight="700" fill="var(--green-text)">NM_Client</text>
+  </g>
+  <g transform="translate(208, 210)">
+    <rect width="148" height="50" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="50" fill="var(--green)"/>
+    <text x="15" y="22" font-size="12.5" font-weight="800" fill="var(--ink-strong)">玩家 B</text>
+    <text x="15" y="39" font-size="10" font-weight="700" fill="var(--green-text)">NM_Client</text>
+  </g>
+
+  <!-- Right Panel: Listen Server -->
+  <rect x="414" y="54" width="120" height="20" rx="2" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="0.9"/>
+  <text x="474" y="67.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--amber-text)">NM_ListenServer</text>
+  <text x="756" y="68" text-anchor="end" font-size="12" font-weight="800" fill="var(--ink-strong)">Listen Server</text>
+
+  <!-- Listen Server Connector -->
+  <circle cx="585" cy="146" r="3" fill="var(--amber)"/>
+  <line x1="585" y1="149" x2="585" y2="206" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <rect x="545" y="168.5" width="80" height="19" rx="2" fill="var(--bg)" stroke="var(--line)" stroke-width="0.9"/>
+  <text x="585" y="181.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-sub)">远程连接</text>
+
+  <!-- Listen Server Host Card -->
+  <g transform="translate(445, 86)">
+    <rect width="280" height="60" rx="2" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.2"/>
+    <rect width="3.5" height="60" fill="var(--amber)"/>
+    <text x="16" y="25" font-size="13.5" font-weight="800" fill="var(--ink-strong)">主机 · 玩家 A</text>
+    <rect x="218" y="11" width="48" height="18" rx="2" fill="var(--amber-bg)"/>
+    <text x="242" y="23.5" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.04em" fill="var(--amber-text)">HOST</text>
+    <text x="16" y="45" font-size="11" font-weight="500" fill="var(--ink-sub)">兼任逻辑与渲染 · 本地零延迟</text>
+  </g>
+
+  <!-- Listen Client B -->
+  <g transform="translate(511, 210)">
+    <rect width="148" height="50" rx="2" fill="var(--surface)" stroke="var(--green)" stroke-width="1.2"/>
+    <rect width="3.5" height="50" fill="var(--green)"/>
+    <text x="15" y="22" font-size="12.5" font-weight="800" fill="var(--ink-strong)">玩家 B</text>
+    <text x="15" y="39" font-size="10" font-weight="700" fill="var(--green-text)">NM_Client</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect x="1" y="280.5" width="778" height="34.5" fill="var(--surface-soft)"/>
+  <line x1="1" y1="280.5" x2="779" y2="280.5" stroke="var(--rule)"/>
+  <line x1="390.5" y1="280.5" x2="390.5" y2="315" stroke="var(--rule)"/>
+  <g font-size="10.5" font-weight="600" fill="var(--ink-sub)">
+    <rect x="24" y="293.5" width="9" height="9" rx="1" fill="var(--cobalt)"/>
+    <text x="41" y="301.5">延迟相对公平 · 玩家退出不中断对局</text>
+    <rect x="414" y="293.5" width="9" height="9" rx="1" fill="var(--amber)"/>
+    <text x="431" y="301.5">存在主机优势 · 主机掉线对局中断</text>
   </g>
 </svg>
